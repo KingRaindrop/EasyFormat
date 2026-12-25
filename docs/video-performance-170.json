@@ -1,0 +1,2295 @@
+{
+  "title": "EasyFormat 1.6.0 vs 1.7.0",
+  "platform": "Windows",
+  "baseline_manifest_sha256": "f76cd948e3175c1fe6f7cc782654b3bb695104f933a7fa8a12c4a4cda70ae080",
+  "method": "Single timed run per configuration. run_plan only. Windows process counters include pipe traffic, not physical disk traffic. One decode per unique final Annex B digest. AAC and all video PTS compared against source per file. new-adaptive-2160 (intermediate) excluded. new-adaptive-2160b includes within-part sampling.",
+  "inputs": "testsrc2 120s at 30fps, 3600 frames. H.264 NVENC p4 VBR CQ20 GOP120 3 B-frames, AAC 48kHz 128k silent stereo.",
+  "data": {
+    "1080": {
+      "source_sha256": "341e077739973a5907b9c6d511a1fcb93d64051883df67df538d8485b6342ce7",
+      "audio": "SHA256=3aa3d8a5cc2106150932cefe55979622ab59b6d91b7b65ab8b910fb4b904f0b9",
+      "runs": {
+        "new-smart-1080": {
+          "seconds": 7.0086,
+          "elapsed_ms": 7008.6411,
+          "ffmpeg_peak_working_set_bytes": 309219328,
+          "duration": 120.0,
+          "width": 1920,
+          "height": 1080,
+          "source_bytes": 205640947,
+          "output_bytes": 136968593,
+          "encoder": "h264_nvenc",
+          "threads": null,
+          "pipeline": {
+            "mode": "gpu",
+            "decoder": "NVDEC",
+            "filters": "无需滤镜",
+            "encoder": "NVENC",
+            "summary": "NVDEC 解码 → NVENC 编码",
+            "reason": ""
+          },
+          "resume": {
+            "enabled": true,
+            "saved": 0,
+            "reused": 0,
+            "total": 4,
+            "summary": ""
+          },
+          "mode": "smart",
+          "adaptive": false,
+          "cpu_decisions": [],
+          "parent": {
+            "cpu_ms": 171.875,
+            "read_ops": 4077,
+            "write_ops": 300,
+            "read_bytes": 137517383,
+            "write_bytes": 136969007,
+            "peak_working_set_bytes": 34816000
+          },
+          "children": {
+            "processes": [
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 1720.9982,
+                "cpu_ms": 2343.75,
+                "peak_working_set_bytes": 308916224,
+                "read_bytes": 63250998,
+                "write_bytes": 34400244,
+                "read_ops": 4666,
+                "write_ops": 3710
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 1712.2795,
+                "cpu_ms": 2109.375,
+                "peak_working_set_bytes": 308854784,
+                "read_bytes": 65830910,
+                "write_bytes": 34296933,
+                "read_ops": 5132,
+                "write_ops": 3907
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 1713.7589,
+                "cpu_ms": 2203.125,
+                "peak_working_set_bytes": 309178368,
+                "read_bytes": 62413045,
+                "write_bytes": 34413972,
+                "read_ops": 4825,
+                "write_ops": 3732
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 1712.7336,
+                "cpu_ms": 2359.375,
+                "peak_working_set_bytes": 309219328,
+                "read_bytes": 65015455,
+                "write_bytes": 34275087,
+                "read_ops": 5283,
+                "write_ops": 3844
+              },
+              {
+                "executable": "ffprobe.exe",
+                "role": "probe",
+                "returncode": 0,
+                "elapsed_ms": 54.7836,
+                "cpu_ms": 46.875,
+                "peak_working_set_bytes": 25997312,
+                "read_bytes": 2013491,
+                "write_bytes": 3486,
+                "read_ops": 39,
+                "write_ops": 4
+              }
+            ],
+            "total": {
+              "count": 5,
+              "cpu_ms": 9062.5,
+              "read_bytes": 258523899,
+              "write_bytes": 137389722,
+              "read_ops": 19945,
+              "write_ops": 15197,
+              "peak_working_set_bytes": 309219328
+            },
+            "by_executable": {
+              "ffmpeg.exe": {
+                "count": 4,
+                "cpu_ms": 9015.625,
+                "read_bytes": 256510408,
+                "write_bytes": 137386236,
+                "read_ops": 19906,
+                "write_ops": 15193,
+                "peak_working_set_bytes": 309219328
+              },
+              "ffprobe.exe": {
+                "count": 1,
+                "cpu_ms": 46.875,
+                "read_bytes": 2013491,
+                "write_bytes": 3486,
+                "read_ops": 39,
+                "write_ops": 4,
+                "peak_working_set_bytes": 25997312
+              }
+            },
+            "by_role": {
+              "encode": {
+                "count": 4,
+                "cpu_ms": 9015.625,
+                "read_bytes": 256510408,
+                "write_bytes": 137386236,
+                "read_ops": 19906,
+                "write_ops": 15193,
+                "peak_working_set_bytes": 309219328
+              },
+              "probe": {
+                "count": 1,
+                "cpu_ms": 46.875,
+                "read_bytes": 2013491,
+                "write_bytes": 3486,
+                "read_ops": 39,
+                "write_ops": 4,
+                "peak_working_set_bytes": 25997312
+              }
+            }
+          },
+          "total": {
+            "cpu_ms": 9234.375,
+            "read_ops": 24022,
+            "write_ops": 15497,
+            "read_bytes": 396041282,
+            "write_bytes": 274358729
+          },
+          "sha256": "a1b7b65d8f9edae85e9b86b5125bfcfc551a0d74589e5de59afc3608b796c709",
+          "annexb_sha256": "8fd9aae1d6800ff4562b2acc8cf5e445fb2b992cdd2059a33f63d5c370529fbf",
+          "audio_matches": true,
+          "audio_timing_matches": true,
+          "video_timing_matches": true,
+          "pts_checked": 3600,
+          "version": "1.7.0",
+          "included": true,
+          "decode": {
+            "frames": 3600
+          },
+          "benchmark_json_sha256": "045b0a8e0d0ef78acb0859c2168b0c8cf9a3fb3e908b7b8d923cce9625a1f048"
+        },
+        "old-smart-1080": {
+          "seconds": 6.9978,
+          "elapsed_ms": 6997.757,
+          "ffmpeg_peak_working_set_bytes": 309055488,
+          "duration": 120.0,
+          "width": 1920,
+          "height": 1080,
+          "source_bytes": 205640947,
+          "output_bytes": 136968593,
+          "encoder": "h264_nvenc",
+          "threads": null,
+          "pipeline": {
+            "mode": "gpu",
+            "decoder": "NVDEC",
+            "filters": "无需滤镜",
+            "encoder": "NVENC",
+            "summary": "NVDEC 解码 → NVENC 编码",
+            "reason": ""
+          },
+          "resume": {
+            "enabled": true,
+            "saved": 0,
+            "reused": 0,
+            "total": 4,
+            "summary": ""
+          },
+          "mode": "smart",
+          "adaptive": false,
+          "cpu_decisions": [],
+          "parent": {
+            "cpu_ms": 140.625,
+            "read_ops": 3851,
+            "write_ops": 35,
+            "read_bytes": 137509866,
+            "write_bytes": 154208,
+            "peak_working_set_bytes": 35921920
+          },
+          "children": {
+            "processes": [
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 1702.5654,
+                "cpu_ms": 2250.0,
+                "peak_working_set_bytes": 308944896,
+                "read_bytes": 63250998,
+                "write_bytes": 34382101,
+                "read_ops": 5203,
+                "write_ops": 3908
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 1699.1983,
+                "cpu_ms": 2328.125,
+                "peak_working_set_bytes": 309055488,
+                "read_bytes": 65830910,
+                "write_bytes": 34283662,
+                "read_ops": 5467,
+                "write_ops": 4080
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 1674.2349,
+                "cpu_ms": 1875.0,
+                "peak_working_set_bytes": 308936704,
+                "read_bytes": 62413045,
+                "write_bytes": 34439917,
+                "read_ops": 4908,
+                "write_ops": 3945
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 1705.6264,
+                "cpu_ms": 2187.5,
+                "peak_working_set_bytes": 308076544,
+                "read_bytes": 65015455,
+                "write_bytes": 34311849,
+                "read_ops": 5318,
+                "write_ops": 4204
+              },
+              {
+                "executable": "ffprobe.exe",
+                "role": "probe",
+                "returncode": 0,
+                "elapsed_ms": 50.0618,
+                "cpu_ms": 31.25,
+                "peak_working_set_bytes": 25985024,
+                "read_bytes": 2013491,
+                "write_bytes": 3486,
+                "read_ops": 39,
+                "write_ops": 4
+              }
+            ],
+            "total": {
+              "count": 5,
+              "cpu_ms": 8671.875,
+              "read_bytes": 258523899,
+              "write_bytes": 137421015,
+              "read_ops": 20935,
+              "write_ops": 16141,
+              "peak_working_set_bytes": 309055488
+            },
+            "by_executable": {
+              "ffmpeg.exe": {
+                "count": 4,
+                "cpu_ms": 8640.625,
+                "read_bytes": 256510408,
+                "write_bytes": 137417529,
+                "read_ops": 20896,
+                "write_ops": 16137,
+                "peak_working_set_bytes": 309055488
+              },
+              "ffprobe.exe": {
+                "count": 1,
+                "cpu_ms": 31.25,
+                "read_bytes": 2013491,
+                "write_bytes": 3486,
+                "read_ops": 39,
+                "write_ops": 4,
+                "peak_working_set_bytes": 25985024
+              }
+            },
+            "by_role": {
+              "encode": {
+                "count": 4,
+                "cpu_ms": 8640.625,
+                "read_bytes": 256510408,
+                "write_bytes": 137417529,
+                "read_ops": 20896,
+                "write_ops": 16137,
+                "peak_working_set_bytes": 309055488
+              },
+              "probe": {
+                "count": 1,
+                "cpu_ms": 31.25,
+                "read_bytes": 2013491,
+                "write_bytes": 3486,
+                "read_ops": 39,
+                "write_ops": 4,
+                "peak_working_set_bytes": 25985024
+              }
+            }
+          },
+          "total": {
+            "cpu_ms": 8812.5,
+            "read_ops": 24786,
+            "write_ops": 16176,
+            "read_bytes": 396033765,
+            "write_bytes": 137575223
+          },
+          "sha256": "46bdf945aa644e7a30e1f3dde2561d929fab3556bb670f486f7ada9636946c99",
+          "annexb_sha256": "8fd9aae1d6800ff4562b2acc8cf5e445fb2b992cdd2059a33f63d5c370529fbf",
+          "audio_matches": true,
+          "audio_timing_matches": true,
+          "video_timing_matches": true,
+          "pts_checked": 3600,
+          "version": "1.6.0",
+          "included": true,
+          "decode": {
+            "frames": 3600
+          },
+          "benchmark_json_sha256": "dd8066e5d92c278b3573fdadad6e9159666bb175bb56bd72f237904740b3a532"
+        }
+      }
+    },
+    "2160": {
+      "source_sha256": "f0a074ab432f88d75e80ea9b4bdb7935823950bc927e2caa574e09b0e61ba833",
+      "audio": "SHA256=3aa3d8a5cc2106150932cefe55979622ab59b6d91b7b65ab8b910fb4b904f0b9",
+      "runs": {
+        "new-adaptive-2160": {
+          "seconds": 75.2399,
+          "elapsed_ms": 75239.8983,
+          "ffmpeg_peak_working_set_bytes": 3225067520,
+          "duration": 120.0,
+          "width": 3840,
+          "height": 2160,
+          "source_bytes": 818645357,
+          "output_bytes": 527379510,
+          "encoder": "libx264",
+          "threads": null,
+          "pipeline": null,
+          "resume": {
+            "enabled": true,
+            "saved": 0,
+            "reused": 0,
+            "total": 8,
+            "summary": ""
+          },
+          "mode": "smart",
+          "adaptive": true,
+          "cpu_decisions": [
+            {
+              "at_seconds": 0.103,
+              "choice": {
+                "segments": 1,
+                "adjustments": 0,
+                "measured_fps": null,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 1.23,
+              "choice": {
+                "segments": 1,
+                "adjustments": 1,
+                "measured_fps": null,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 3.29,
+              "choice": {
+                "segments": 1,
+                "adjustments": 2,
+                "measured_fps": null,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 20.626,
+              "choice": {
+                "segments": 1,
+                "adjustments": 3,
+                "measured_fps": null,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 22.67,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": null,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 33.052,
+              "choice": {
+                "segments": 1,
+                "adjustments": 5,
+                "measured_fps": null,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 35.207,
+              "choice": {
+                "segments": 1,
+                "adjustments": 6,
+                "measured_fps": null,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 49.811,
+              "choice": {
+                "segments": 1,
+                "adjustments": 7,
+                "measured_fps": null,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 51.878,
+              "choice": {
+                "segments": 1,
+                "adjustments": 8,
+                "measured_fps": null,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 74.3,
+              "choice": {
+                "segments": 1,
+                "adjustments": 8,
+                "measured_fps": 47.5,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            }
+          ],
+          "parent": {
+            "cpu_ms": 515.625,
+            "read_ops": 709,
+            "write_ops": 24,
+            "read_bytes": 527759121,
+            "write_bytes": 499,
+            "peak_working_set_bytes": 34729984
+          },
+          "children": {
+            "processes": [
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 5288.8446,
+                "cpu_ms": 39625.0,
+                "peak_working_set_bytes": 3197919232,
+                "read_bytes": 58964171,
+                "write_bytes": 36316545,
+                "read_ops": 515,
+                "write_ops": 152
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 9331.0937,
+                "cpu_ms": 78328.125,
+                "peak_working_set_bytes": 3222847488,
+                "read_bytes": 113647117,
+                "write_bytes": 70159332,
+                "read_ops": 999,
+                "write_ops": 289
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 9642.1515,
+                "cpu_ms": 78109.375,
+                "peak_working_set_bytes": 3225067520,
+                "read_bytes": 113646537,
+                "write_bytes": 69901591,
+                "read_ops": 999,
+                "write_ops": 289
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 9884.9523,
+                "cpu_ms": 78625.0,
+                "peak_working_set_bytes": 3221835776,
+                "read_bytes": 113587168,
+                "write_bytes": 70361127,
+                "read_ops": 999,
+                "write_ops": 291
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 9714.7955,
+                "cpu_ms": 79343.75,
+                "peak_working_set_bytes": 2896023552,
+                "read_bytes": 113406174,
+                "write_bytes": 70181504,
+                "read_ops": 997,
+                "write_ops": 290
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 10493.7978,
+                "cpu_ms": 81734.375,
+                "peak_working_set_bytes": 3222253568,
+                "read_bytes": 113727484,
+                "write_bytes": 69906496,
+                "read_ops": 999,
+                "write_ops": 290
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 9645.0921,
+                "cpu_ms": 80921.875,
+                "peak_working_set_bytes": 3223011328,
+                "read_bytes": 113610378,
+                "write_bytes": 70244603,
+                "read_ops": 999,
+                "write_ops": 290
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 10100.9651,
+                "cpu_ms": 81109.375,
+                "peak_working_set_bytes": 3222151168,
+                "read_bytes": 110011372,
+                "write_bytes": 70222299,
+                "read_ops": 969,
+                "write_ops": 291
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "merge",
+                "returncode": 0,
+                "elapsed_ms": 773.8876,
+                "cpu_ms": 1125.0,
+                "peak_working_set_bytes": 41033728,
+                "read_bytes": 528987311,
+                "write_bytes": 527379923,
+                "read_ops": 9273,
+                "write_ops": 2017
+              },
+              {
+                "executable": "ffprobe.exe",
+                "role": "probe",
+                "returncode": 0,
+                "elapsed_ms": 96.6707,
+                "cpu_ms": 93.75,
+                "peak_working_set_bytes": 40173568,
+                "read_bytes": 943232,
+                "write_bytes": 3488,
+                "read_ops": 9,
+                "write_ops": 4
+              }
+            ],
+            "total": {
+              "count": 10,
+              "cpu_ms": 599015.625,
+              "read_bytes": 1380530944,
+              "write_bytes": 1054676908,
+              "read_ops": 16758,
+              "write_ops": 4203,
+              "peak_working_set_bytes": 3225067520
+            },
+            "by_executable": {
+              "ffmpeg.exe": {
+                "count": 9,
+                "cpu_ms": 598921.875,
+                "read_bytes": 1379587712,
+                "write_bytes": 1054673420,
+                "read_ops": 16749,
+                "write_ops": 4199,
+                "peak_working_set_bytes": 3225067520
+              },
+              "ffprobe.exe": {
+                "count": 1,
+                "cpu_ms": 93.75,
+                "read_bytes": 943232,
+                "write_bytes": 3488,
+                "read_ops": 9,
+                "write_ops": 4,
+                "peak_working_set_bytes": 40173568
+              }
+            },
+            "by_role": {
+              "encode": {
+                "count": 8,
+                "cpu_ms": 597796.875,
+                "read_bytes": 850600401,
+                "write_bytes": 527293497,
+                "read_ops": 7476,
+                "write_ops": 2182,
+                "peak_working_set_bytes": 3225067520
+              },
+              "merge": {
+                "count": 1,
+                "cpu_ms": 1125.0,
+                "read_bytes": 528987311,
+                "write_bytes": 527379923,
+                "read_ops": 9273,
+                "write_ops": 2017,
+                "peak_working_set_bytes": 41033728
+              },
+              "probe": {
+                "count": 1,
+                "cpu_ms": 93.75,
+                "read_bytes": 943232,
+                "write_bytes": 3488,
+                "read_ops": 9,
+                "write_ops": 4,
+                "peak_working_set_bytes": 40173568
+              }
+            }
+          },
+          "total": {
+            "cpu_ms": 599531.25,
+            "read_ops": 17467,
+            "write_ops": 4227,
+            "read_bytes": 1908290065,
+            "write_bytes": 1054677407
+          },
+          "sha256": "b55df7d39768dc7314f686085efebccb220b059a66fb652dbdee53af9e4a9f0a",
+          "annexb_sha256": "c29c01686af0ada2c0362f2e52b6e5e4e5773a6a5897167264693fc728838ec6",
+          "audio_matches": true,
+          "audio_timing_matches": true,
+          "video_timing_matches": true,
+          "pts_checked": 3600,
+          "version": "1.7.0 intermediate, boundary sampling only",
+          "included": false,
+          "benchmark_json_sha256": "edd1027b54f3c5b95e8745be688a5cfaccde6ed301bc5e0f02722f201a6038a5"
+        },
+        "new-adaptive-2160b": {
+          "seconds": 69.4259,
+          "elapsed_ms": 69425.9231,
+          "ffmpeg_peak_working_set_bytes": 3223740416,
+          "duration": 120.0,
+          "width": 3840,
+          "height": 2160,
+          "source_bytes": 818645357,
+          "output_bytes": 527505120,
+          "encoder": "libx264",
+          "threads": null,
+          "pipeline": null,
+          "resume": {
+            "enabled": true,
+            "saved": 0,
+            "reused": 0,
+            "total": 8,
+            "summary": ""
+          },
+          "mode": "smart",
+          "adaptive": true,
+          "cpu_decisions": [
+            {
+              "at_seconds": 0.102,
+              "choice": {
+                "segments": 1,
+                "adjustments": 0,
+                "measured_fps": null,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 3.287,
+              "choice": {
+                "segments": 1,
+                "adjustments": 1,
+                "measured_fps": null,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 5.377,
+              "choice": {
+                "segments": 1,
+                "adjustments": 2,
+                "measured_fps": null,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 9.602,
+              "choice": {
+                "segments": 1,
+                "adjustments": 2,
+                "measured_fps": 37.88,
+                "fps_trials": 0,
+                "fps_rollbacks": 0,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 13.735,
+              "choice": {
+                "segments": 1,
+                "adjustments": 3,
+                "measured_fps": 59.04,
+                "fps_trials": 1,
+                "fps_rollbacks": 0,
+                "fps_trial_active": true
+              }
+            },
+            {
+              "at_seconds": 18.84,
+              "choice": {
+                "segments": 1,
+                "adjustments": 3,
+                "measured_fps": 36.56,
+                "fps_trials": 1,
+                "fps_rollbacks": 0,
+                "fps_trial_active": true
+              }
+            },
+            {
+              "at_seconds": 22.962,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 55.79,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 28.605,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 40.46,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 32.745,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 57.49,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 34.149,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 51.25,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 38.271,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 51.93,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 42.389,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 65.27,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 46.57,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 42.61,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 50.72,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 64.34,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 51.735,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 32.52,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 55.85,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 51.76,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 59.829,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 67.83,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 63.976,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 45.36,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            },
+            {
+              "at_seconds": 68.116,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": 62.08,
+                "fps_trials": 1,
+                "fps_rollbacks": 1,
+                "fps_trial_active": false
+              }
+            }
+          ],
+          "parent": {
+            "cpu_ms": 515.625,
+            "read_ops": 699,
+            "write_ops": 24,
+            "read_bytes": 527882395,
+            "write_bytes": 499,
+            "peak_working_set_bytes": 35131392
+          },
+          "children": {
+            "processes": [
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 5283.3271,
+                "cpu_ms": 39562.5,
+                "peak_working_set_bytes": 3197648896,
+                "read_bytes": 58749780,
+                "write_bytes": 36269827,
+                "read_ops": 513,
+                "write_ops": 152
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 9216.6369,
+                "cpu_ms": 78484.375,
+                "peak_working_set_bytes": 3222171648,
+                "read_bytes": 113647117,
+                "write_bytes": 70333464,
+                "read_ops": 999,
+                "write_ops": 290
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 9770.8662,
+                "cpu_ms": 75281.25,
+                "peak_working_set_bytes": 2650435584,
+                "read_bytes": 113865695,
+                "write_bytes": 70121252,
+                "read_ops": 1001,
+                "write_ops": 290
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 9152.588,
+                "cpu_ms": 77593.75,
+                "peak_working_set_bytes": 3223240704,
+                "read_bytes": 113587168,
+                "write_bytes": 70110527,
+                "read_ops": 999,
+                "write_ops": 289
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 8780.5647,
+                "cpu_ms": 77546.875,
+                "peak_working_set_bytes": 3223740416,
+                "read_bytes": 113835545,
+                "write_bytes": 70079764,
+                "read_ops": 1001,
+                "write_ops": 288
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 8782.3122,
+                "cpu_ms": 79734.375,
+                "peak_working_set_bytes": 3223113728,
+                "read_bytes": 113727484,
+                "write_bytes": 69890134,
+                "read_ops": 999,
+                "write_ops": 287
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 8648.4531,
+                "cpu_ms": 79531.25,
+                "peak_working_set_bytes": 3223572480,
+                "read_bytes": 113610378,
+                "write_bytes": 70241788,
+                "read_ops": 999,
+                "write_ops": 288
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 8728.4759,
+                "cpu_ms": 79468.75,
+                "peak_working_set_bytes": 3222372352,
+                "read_bytes": 110011372,
+                "write_bytes": 70369973,
+                "read_ops": 969,
+                "write_ops": 289
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "merge",
+                "returncode": 0,
+                "elapsed_ms": 730.7894,
+                "cpu_ms": 1171.875,
+                "peak_working_set_bytes": 41140224,
+                "read_bytes": 529112877,
+                "write_bytes": 527505535,
+                "read_ops": 9273,
+                "write_ops": 2017
+              },
+              {
+                "executable": "ffprobe.exe",
+                "role": "probe",
+                "returncode": 0,
+                "elapsed_ms": 72.5567,
+                "cpu_ms": 62.5,
+                "peak_working_set_bytes": 40189952,
+                "read_bytes": 828407,
+                "write_bytes": 3488,
+                "read_ops": 8,
+                "write_ops": 4
+              }
+            ],
+            "total": {
+              "count": 10,
+              "cpu_ms": 588437.5,
+              "read_bytes": 1380975823,
+              "write_bytes": 1054925752,
+              "read_ops": 16761,
+              "write_ops": 4194,
+              "peak_working_set_bytes": 3223740416
+            },
+            "by_executable": {
+              "ffmpeg.exe": {
+                "count": 9,
+                "cpu_ms": 588375.0,
+                "read_bytes": 1380147416,
+                "write_bytes": 1054922264,
+                "read_ops": 16753,
+                "write_ops": 4190,
+                "peak_working_set_bytes": 3223740416
+              },
+              "ffprobe.exe": {
+                "count": 1,
+                "cpu_ms": 62.5,
+                "read_bytes": 828407,
+                "write_bytes": 3488,
+                "read_ops": 8,
+                "write_ops": 4,
+                "peak_working_set_bytes": 40189952
+              }
+            },
+            "by_role": {
+              "encode": {
+                "count": 8,
+                "cpu_ms": 587203.125,
+                "read_bytes": 851034539,
+                "write_bytes": 527416729,
+                "read_ops": 7480,
+                "write_ops": 2173,
+                "peak_working_set_bytes": 3223740416
+              },
+              "merge": {
+                "count": 1,
+                "cpu_ms": 1171.875,
+                "read_bytes": 529112877,
+                "write_bytes": 527505535,
+                "read_ops": 9273,
+                "write_ops": 2017,
+                "peak_working_set_bytes": 41140224
+              },
+              "probe": {
+                "count": 1,
+                "cpu_ms": 62.5,
+                "read_bytes": 828407,
+                "write_bytes": 3488,
+                "read_ops": 8,
+                "write_ops": 4,
+                "peak_working_set_bytes": 40189952
+              }
+            }
+          },
+          "total": {
+            "cpu_ms": 588953.125,
+            "read_ops": 17460,
+            "write_ops": 4218,
+            "read_bytes": 1908858218,
+            "write_bytes": 1054926251
+          },
+          "sha256": "3715aeff9ead8e438376409a5974472e7ca887a94bb01acac714263c18a3a40e",
+          "annexb_sha256": "8670725c7e42fb13a6da91d9761c9c05dca22fa7bee680c151e9fa2e0290334a",
+          "audio_matches": true,
+          "audio_timing_matches": true,
+          "video_timing_matches": true,
+          "pts_checked": 3600,
+          "version": "1.7.0",
+          "included": true,
+          "decode": {
+            "frames": 3600,
+            "ssim_vs_source": {
+              "Y": 0.997812,
+              "U": 0.999125,
+              "V": 0.999419,
+              "All": 0.998298
+            }
+          },
+          "benchmark_json_sha256": "24e154c22335b00f23a21b0a46e493ee5c5a789d47983ff0a08705b5c755a390"
+        },
+        "new-cpu-2160": {
+          "seconds": 64.5466,
+          "elapsed_ms": 64546.6325,
+          "ffmpeg_peak_working_set_bytes": 2802720768,
+          "duration": 120.0,
+          "width": 3840,
+          "height": 2160,
+          "source_bytes": 818645357,
+          "output_bytes": 314685038,
+          "encoder": "libx264",
+          "threads": 14,
+          "pipeline": null,
+          "resume": {
+            "enabled": true,
+            "saved": 0,
+            "reused": 0,
+            "total": 4,
+            "summary": ""
+          },
+          "mode": "quality",
+          "adaptive": false,
+          "cpu_decisions": [],
+          "parent": {
+            "cpu_ms": 296.875,
+            "read_ops": 4631,
+            "write_ops": 638,
+            "read_bytes": 315256550,
+            "write_bytes": 314685461,
+            "peak_working_set_bytes": 34983936
+          },
+          "children": {
+            "processes": [
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 15258.8998,
+                "cpu_ms": 130640.625,
+                "peak_working_set_bytes": 2802536448,
+                "read_bytes": 208798021,
+                "write_bytes": 78814623,
+                "read_ops": 1833,
+                "write_ops": 2439
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 15761.8633,
+                "cpu_ms": 134093.75,
+                "peak_working_set_bytes": 2802511872,
+                "read_bytes": 223036517,
+                "write_bytes": 78389586,
+                "read_ops": 1963,
+                "write_ops": 2426
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 16466.0379,
+                "cpu_ms": 129343.75,
+                "peak_working_set_bytes": 2799202304,
+                "read_bytes": 209425823,
+                "write_bytes": 78787738,
+                "read_ops": 1841,
+                "write_ops": 2440
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 16893.653,
+                "cpu_ms": 133546.875,
+                "peak_working_set_bytes": 2802720768,
+                "read_bytes": 219061496,
+                "write_bytes": 78569277,
+                "read_ops": 1929,
+                "write_ops": 2435
+              },
+              {
+                "executable": "ffprobe.exe",
+                "role": "probe",
+                "returncode": 0,
+                "elapsed_ms": 71.2976,
+                "cpu_ms": 78.125,
+                "peak_working_set_bytes": 42074112,
+                "read_bytes": 3100315,
+                "write_bytes": 3488,
+                "read_ops": 38,
+                "write_ops": 4
+              }
+            ],
+            "total": {
+              "count": 5,
+              "cpu_ms": 527703.125,
+              "read_bytes": 863422172,
+              "write_bytes": 314564712,
+              "read_ops": 7604,
+              "write_ops": 9744,
+              "peak_working_set_bytes": 2802720768
+            },
+            "by_executable": {
+              "ffmpeg.exe": {
+                "count": 4,
+                "cpu_ms": 527625.0,
+                "read_bytes": 860321857,
+                "write_bytes": 314561224,
+                "read_ops": 7566,
+                "write_ops": 9740,
+                "peak_working_set_bytes": 2802720768
+              },
+              "ffprobe.exe": {
+                "count": 1,
+                "cpu_ms": 78.125,
+                "read_bytes": 3100315,
+                "write_bytes": 3488,
+                "read_ops": 38,
+                "write_ops": 4,
+                "peak_working_set_bytes": 42074112
+              }
+            },
+            "by_role": {
+              "encode": {
+                "count": 4,
+                "cpu_ms": 527625.0,
+                "read_bytes": 860321857,
+                "write_bytes": 314561224,
+                "read_ops": 7566,
+                "write_ops": 9740,
+                "peak_working_set_bytes": 2802720768
+              },
+              "probe": {
+                "count": 1,
+                "cpu_ms": 78.125,
+                "read_bytes": 3100315,
+                "write_bytes": 3488,
+                "read_ops": 38,
+                "write_ops": 4,
+                "peak_working_set_bytes": 42074112
+              }
+            }
+          },
+          "total": {
+            "cpu_ms": 528000.0,
+            "read_ops": 12235,
+            "write_ops": 10382,
+            "read_bytes": 1178678722,
+            "write_bytes": 629250173
+          },
+          "sha256": "27bb17b9543b92e4ef5db17169d9a80d54e855db364dea990f2a7407e1504a88",
+          "annexb_sha256": "897ca84cc810b8432de9534fbcc8c0e36e060bc189a2f3ac50738e0fc6d7e779",
+          "audio_matches": true,
+          "audio_timing_matches": true,
+          "video_timing_matches": true,
+          "pts_checked": 3600,
+          "version": "1.7.0",
+          "included": true,
+          "decode": {
+            "frames": 3600
+          },
+          "benchmark_json_sha256": "e2c3631cc064839f771e892dbd8dd8b214463f4a7b83b2568e9fc6385fc749f8"
+        },
+        "new-nvenc-2160": {
+          "seconds": 24.4091,
+          "elapsed_ms": 24409.121,
+          "ffmpeg_peak_working_set_bytes": 752926720,
+          "duration": 120.0,
+          "width": 3840,
+          "height": 2160,
+          "source_bytes": 818645357,
+          "output_bytes": 613341529,
+          "encoder": "h264_nvenc",
+          "threads": null,
+          "pipeline": {
+            "mode": "gpu",
+            "decoder": "NVDEC",
+            "filters": "无需滤镜",
+            "encoder": "NVENC",
+            "summary": "NVDEC 解码 → NVENC 编码",
+            "reason": ""
+          },
+          "resume": {
+            "enabled": true,
+            "saved": 0,
+            "reused": 0,
+            "total": 4,
+            "summary": ""
+          },
+          "mode": "quality",
+          "adaptive": false,
+          "cpu_decisions": [],
+          "parent": {
+            "cpu_ms": 437.5,
+            "read_ops": 5086,
+            "write_ops": 1208,
+            "read_bytes": 613897629,
+            "write_bytes": 613341950,
+            "peak_working_set_bytes": 34893824
+          },
+          "children": {
+            "processes": [
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 5987.9662,
+                "cpu_ms": 6531.25,
+                "peak_working_set_bytes": 750841856,
+                "read_bytes": 218414491,
+                "write_bytes": 154078778,
+                "read_ops": 16607,
+                "write_ops": 16710
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 6141.2808,
+                "cpu_ms": 6859.375,
+                "peak_working_set_bytes": 752926720,
+                "read_bytes": 232239449,
+                "write_bytes": 154002906,
+                "read_ops": 17586,
+                "write_ops": 18240
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 5984.2094,
+                "cpu_ms": 6125.0,
+                "peak_working_set_bytes": 751022080,
+                "read_bytes": 218833401,
+                "write_bytes": 154207424,
+                "read_ops": 17914,
+                "write_ops": 18916
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 6115.505,
+                "cpu_ms": 7171.875,
+                "peak_working_set_bytes": 752611328,
+                "read_bytes": 229164395,
+                "write_bytes": 153779775,
+                "read_ops": 17278,
+                "write_ops": 15564
+              },
+              {
+                "executable": "ffprobe.exe",
+                "role": "probe",
+                "returncode": 0,
+                "elapsed_ms": 80.6543,
+                "cpu_ms": 78.125,
+                "peak_working_set_bytes": 44392448,
+                "read_bytes": 5260860,
+                "write_bytes": 3458,
+                "read_ops": 31,
+                "write_ops": 4
+              }
+            ],
+            "total": {
+              "count": 5,
+              "cpu_ms": 26765.625,
+              "read_bytes": 903912596,
+              "write_bytes": 616072341,
+              "read_ops": 69416,
+              "write_ops": 69434,
+              "peak_working_set_bytes": 752926720
+            },
+            "by_executable": {
+              "ffmpeg.exe": {
+                "count": 4,
+                "cpu_ms": 26687.5,
+                "read_bytes": 898651736,
+                "write_bytes": 616068883,
+                "read_ops": 69385,
+                "write_ops": 69430,
+                "peak_working_set_bytes": 752926720
+              },
+              "ffprobe.exe": {
+                "count": 1,
+                "cpu_ms": 78.125,
+                "read_bytes": 5260860,
+                "write_bytes": 3458,
+                "read_ops": 31,
+                "write_ops": 4,
+                "peak_working_set_bytes": 44392448
+              }
+            },
+            "by_role": {
+              "encode": {
+                "count": 4,
+                "cpu_ms": 26687.5,
+                "read_bytes": 898651736,
+                "write_bytes": 616068883,
+                "read_ops": 69385,
+                "write_ops": 69430,
+                "peak_working_set_bytes": 752926720
+              },
+              "probe": {
+                "count": 1,
+                "cpu_ms": 78.125,
+                "read_bytes": 5260860,
+                "write_bytes": 3458,
+                "read_ops": 31,
+                "write_ops": 4,
+                "peak_working_set_bytes": 44392448
+              }
+            }
+          },
+          "total": {
+            "cpu_ms": 27203.125,
+            "read_ops": 74502,
+            "write_ops": 70642,
+            "read_bytes": 1517810225,
+            "write_bytes": 1229414291
+          },
+          "sha256": "69452ef9b46628c23b18a8445fa5c31f6aaa5dccfe1b06b0a635decff461217b",
+          "annexb_sha256": "a9b6a959130b7463c1bca370b5abbd3727dfb20c3fa2fb29a4bf8bdb4e98a410",
+          "audio_matches": true,
+          "audio_timing_matches": true,
+          "video_timing_matches": true,
+          "pts_checked": 3600,
+          "version": "1.7.0",
+          "included": true,
+          "decode": {
+            "frames": 3600
+          },
+          "benchmark_json_sha256": "b10fc77fb2656027ab3336c053977cca4715561f13905335d437ceeb79240d31"
+        },
+        "old-adaptive-2160": {
+          "seconds": 79.7964,
+          "elapsed_ms": 79796.4339,
+          "ffmpeg_peak_working_set_bytes": 3225567232,
+          "duration": 120.0,
+          "width": 3840,
+          "height": 2160,
+          "source_bytes": 818645357,
+          "output_bytes": 528218446,
+          "encoder": "libx264",
+          "threads": null,
+          "pipeline": null,
+          "resume": {
+            "enabled": true,
+            "saved": 0,
+            "reused": 0,
+            "total": 9,
+            "summary": ""
+          },
+          "mode": "smart",
+          "adaptive": true,
+          "cpu_decisions": [
+            {
+              "at_seconds": 0.102,
+              "choice": {
+                "segments": 1,
+                "adjustments": 0,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            },
+            {
+              "at_seconds": 24.276,
+              "choice": {
+                "segments": 1,
+                "adjustments": 1,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            },
+            {
+              "at_seconds": 26.364,
+              "choice": {
+                "segments": 1,
+                "adjustments": 2,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            },
+            {
+              "at_seconds": 33.707,
+              "choice": {
+                "segments": 1,
+                "adjustments": 3,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            },
+            {
+              "at_seconds": 37.91,
+              "choice": {
+                "segments": 1,
+                "adjustments": 4,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            },
+            {
+              "at_seconds": 40.079,
+              "choice": {
+                "segments": 1,
+                "adjustments": 5,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            },
+            {
+              "at_seconds": 42.171,
+              "choice": {
+                "segments": 1,
+                "adjustments": 6,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            },
+            {
+              "at_seconds": 56.395,
+              "choice": {
+                "segments": 1,
+                "adjustments": 7,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            },
+            {
+              "at_seconds": 58.564,
+              "choice": {
+                "segments": 1,
+                "adjustments": 8,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            },
+            {
+              "at_seconds": 61.34,
+              "choice": {
+                "segments": 2,
+                "adjustments": 9,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            },
+            {
+              "at_seconds": 69.351,
+              "choice": {
+                "segments": 2,
+                "adjustments": 10,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            },
+            {
+              "at_seconds": 73.674,
+              "choice": {
+                "segments": 2,
+                "adjustments": 11,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            },
+            {
+              "at_seconds": 76.377,
+              "choice": {
+                "segments": 2,
+                "adjustments": 12,
+                "measured_fps": null,
+                "fps_trials": null,
+                "fps_rollbacks": null,
+                "fps_trial_active": null
+              }
+            }
+          ],
+          "parent": {
+            "cpu_ms": 562.5,
+            "read_ops": 741,
+            "write_ops": 24,
+            "read_bytes": 528603843,
+            "write_bytes": 535,
+            "peak_working_set_bytes": 35627008
+          },
+          "children": {
+            "processes": [
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 5174.0153,
+                "cpu_ms": 39109.375,
+                "peak_working_set_bytes": 3197865984,
+                "read_bytes": 58964171,
+                "write_bytes": 36269269,
+                "read_ops": 515,
+                "write_ops": 152
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 8979.813,
+                "cpu_ms": 78187.5,
+                "peak_working_set_bytes": 3222200320,
+                "read_bytes": 113647117,
+                "write_bytes": 70140245,
+                "read_ops": 999,
+                "write_ops": 288
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 8772.7039,
+                "cpu_ms": 76703.125,
+                "peak_working_set_bytes": 3225567232,
+                "read_bytes": 113646537,
+                "write_bytes": 70122540,
+                "read_ops": 999,
+                "write_ops": 288
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 9407.2284,
+                "cpu_ms": 79437.5,
+                "peak_working_set_bytes": 3222208512,
+                "read_bytes": 113587168,
+                "write_bytes": 70200283,
+                "read_ops": 999,
+                "write_ops": 289
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 13097.5783,
+                "cpu_ms": 77718.75,
+                "peak_working_set_bytes": 3223011328,
+                "read_bytes": 113622436,
+                "write_bytes": 70335040,
+                "read_ops": 999,
+                "write_ops": 297
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 9471.3457,
+                "cpu_ms": 82062.5,
+                "peak_working_set_bytes": 3221340160,
+                "read_bytes": 113727484,
+                "write_bytes": 69935025,
+                "read_ops": 999,
+                "write_ops": 288
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 11762.785,
+                "cpu_ms": 80578.125,
+                "peak_working_set_bytes": 3222802432,
+                "read_bytes": 113610378,
+                "write_bytes": 69970219,
+                "read_ops": 999,
+                "write_ops": 292
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 11740.7651,
+                "cpu_ms": 42765.625,
+                "peak_working_set_bytes": 2308784128,
+                "read_bytes": 55449199,
+                "write_bytes": 35650208,
+                "read_ops": 489,
+                "write_ops": 161
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 12013.2741,
+                "cpu_ms": 42000.0,
+                "peak_working_set_bytes": 2311106560,
+                "read_bytes": 59369048,
+                "write_bytes": 35515464,
+                "read_ops": 521,
+                "write_ops": 161
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "merge",
+                "returncode": 0,
+                "elapsed_ms": 770.8515,
+                "cpu_ms": 1062.5,
+                "peak_working_set_bytes": 41197568,
+                "read_bytes": 529859713,
+                "write_bytes": 528218861,
+                "read_ops": 9275,
+                "write_ops": 2020
+              },
+              {
+                "executable": "ffprobe.exe",
+                "role": "probe",
+                "returncode": 0,
+                "elapsed_ms": 95.4889,
+                "cpu_ms": 62.5,
+                "peak_working_set_bytes": 40140800,
+                "read_bytes": 943686,
+                "write_bytes": 3488,
+                "read_ops": 9,
+                "write_ops": 4
+              }
+            ],
+            "total": {
+              "count": 11,
+              "cpu_ms": 599687.5,
+              "read_bytes": 1386426937,
+              "write_bytes": 1056360642,
+              "read_ops": 16803,
+              "write_ops": 4240,
+              "peak_working_set_bytes": 3225567232
+            },
+            "by_executable": {
+              "ffmpeg.exe": {
+                "count": 10,
+                "cpu_ms": 599625.0,
+                "read_bytes": 1385483251,
+                "write_bytes": 1056357154,
+                "read_ops": 16794,
+                "write_ops": 4236,
+                "peak_working_set_bytes": 3225567232
+              },
+              "ffprobe.exe": {
+                "count": 1,
+                "cpu_ms": 62.5,
+                "read_bytes": 943686,
+                "write_bytes": 3488,
+                "read_ops": 9,
+                "write_ops": 4,
+                "peak_working_set_bytes": 40140800
+              }
+            },
+            "by_role": {
+              "encode": {
+                "count": 9,
+                "cpu_ms": 598562.5,
+                "read_bytes": 855623538,
+                "write_bytes": 528138293,
+                "read_ops": 7519,
+                "write_ops": 2216,
+                "peak_working_set_bytes": 3225567232
+              },
+              "merge": {
+                "count": 1,
+                "cpu_ms": 1062.5,
+                "read_bytes": 529859713,
+                "write_bytes": 528218861,
+                "read_ops": 9275,
+                "write_ops": 2020,
+                "peak_working_set_bytes": 41197568
+              },
+              "probe": {
+                "count": 1,
+                "cpu_ms": 62.5,
+                "read_bytes": 943686,
+                "write_bytes": 3488,
+                "read_ops": 9,
+                "write_ops": 4,
+                "peak_working_set_bytes": 40140800
+              }
+            }
+          },
+          "total": {
+            "cpu_ms": 600250.0,
+            "read_ops": 17544,
+            "write_ops": 4264,
+            "read_bytes": 1915030780,
+            "write_bytes": 1056361177
+          },
+          "sha256": "6381182aaeb7cf2742995882220cf324d9e07e4abf8d81cb23c06f1d280a1445",
+          "annexb_sha256": "68218220b038aef6ffaa701695ddcd2a3142dbc47d991028f27d5e4664cd94aa",
+          "audio_matches": true,
+          "audio_timing_matches": true,
+          "video_timing_matches": true,
+          "pts_checked": 3600,
+          "version": "1.6.0",
+          "included": true,
+          "decode": {
+            "frames": 3600,
+            "ssim_vs_source": {
+              "Y": 0.997813,
+              "U": 0.999125,
+              "V": 0.99942,
+              "All": 0.9983
+            }
+          },
+          "benchmark_json_sha256": "82c925e98f321747e8de0876774a4543723e63e2344d9d4a26ea4bc34574512d"
+        },
+        "old-cpu-2160": {
+          "seconds": 62.1138,
+          "elapsed_ms": 62113.7833,
+          "ffmpeg_peak_working_set_bytes": 2802851840,
+          "duration": 120.0,
+          "width": 3840,
+          "height": 2160,
+          "source_bytes": 818645357,
+          "output_bytes": 314685038,
+          "encoder": "libx264",
+          "threads": 14,
+          "pipeline": null,
+          "resume": {
+            "enabled": true,
+            "saved": 0,
+            "reused": 0,
+            "total": 4,
+            "summary": ""
+          },
+          "mode": "quality",
+          "adaptive": false,
+          "cpu_decisions": [],
+          "parent": {
+            "cpu_ms": 359.375,
+            "read_ops": 4130,
+            "write_ops": 35,
+            "read_bytes": 315248124,
+            "write_bytes": 149409,
+            "peak_working_set_bytes": 36614144
+          },
+          "children": {
+            "processes": [
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 16320.5596,
+                "cpu_ms": 129765.625,
+                "peak_working_set_bytes": 2800844800,
+                "read_bytes": 209216126,
+                "write_bytes": 78814987,
+                "read_ops": 1837,
+                "write_ops": 2441
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 15480.4852,
+                "cpu_ms": 129031.25,
+                "peak_working_set_bytes": 2802118656,
+                "read_bytes": 223036517,
+                "write_bytes": 78389506,
+                "read_ops": 1963,
+                "write_ops": 2426
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 14158.0967,
+                "cpu_ms": 129312.5,
+                "peak_working_set_bytes": 2800312320,
+                "read_bytes": 209425823,
+                "write_bytes": 78786959,
+                "read_ops": 1841,
+                "write_ops": 2436
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 15824.0996,
+                "cpu_ms": 129140.625,
+                "peak_working_set_bytes": 2802851840,
+                "read_bytes": 219061496,
+                "write_bytes": 78568863,
+                "read_ops": 1929,
+                "write_ops": 2433
+              },
+              {
+                "executable": "ffprobe.exe",
+                "role": "probe",
+                "returncode": 0,
+                "elapsed_ms": 61.5676,
+                "cpu_ms": 62.5,
+                "peak_working_set_bytes": 42041344,
+                "read_bytes": 3100315,
+                "write_bytes": 3488,
+                "read_ops": 38,
+                "write_ops": 4
+              }
+            ],
+            "total": {
+              "count": 5,
+              "cpu_ms": 517312.5,
+              "read_bytes": 863840277,
+              "write_bytes": 314563803,
+              "read_ops": 7608,
+              "write_ops": 9740,
+              "peak_working_set_bytes": 2802851840
+            },
+            "by_executable": {
+              "ffmpeg.exe": {
+                "count": 4,
+                "cpu_ms": 517250.0,
+                "read_bytes": 860739962,
+                "write_bytes": 314560315,
+                "read_ops": 7570,
+                "write_ops": 9736,
+                "peak_working_set_bytes": 2802851840
+              },
+              "ffprobe.exe": {
+                "count": 1,
+                "cpu_ms": 62.5,
+                "read_bytes": 3100315,
+                "write_bytes": 3488,
+                "read_ops": 38,
+                "write_ops": 4,
+                "peak_working_set_bytes": 42041344
+              }
+            },
+            "by_role": {
+              "encode": {
+                "count": 4,
+                "cpu_ms": 517250.0,
+                "read_bytes": 860739962,
+                "write_bytes": 314560315,
+                "read_ops": 7570,
+                "write_ops": 9736,
+                "peak_working_set_bytes": 2802851840
+              },
+              "probe": {
+                "count": 1,
+                "cpu_ms": 62.5,
+                "read_bytes": 3100315,
+                "write_bytes": 3488,
+                "read_ops": 38,
+                "write_ops": 4,
+                "peak_working_set_bytes": 42041344
+              }
+            }
+          },
+          "total": {
+            "cpu_ms": 517671.875,
+            "read_ops": 11738,
+            "write_ops": 9775,
+            "read_bytes": 1179088401,
+            "write_bytes": 314713212
+          },
+          "sha256": "052ca903a668545586c86a5728eef25ce9551f8534e41b54de138320de218902",
+          "annexb_sha256": "897ca84cc810b8432de9534fbcc8c0e36e060bc189a2f3ac50738e0fc6d7e779",
+          "audio_matches": true,
+          "audio_timing_matches": true,
+          "video_timing_matches": true,
+          "pts_checked": 3600,
+          "version": "1.6.0",
+          "included": true,
+          "decode": {
+            "frames": 3600
+          },
+          "benchmark_json_sha256": "95868301dceecad0a9b5c028ebee056806516fa6970f691b8d669802d3bc6417"
+        },
+        "old-nvenc-2160": {
+          "seconds": 24.6609,
+          "elapsed_ms": 24660.9442,
+          "ffmpeg_peak_working_set_bytes": 752685056,
+          "duration": 120.0,
+          "width": 3840,
+          "height": 2160,
+          "source_bytes": 818645357,
+          "output_bytes": 613341529,
+          "encoder": "h264_nvenc",
+          "threads": null,
+          "pipeline": {
+            "mode": "gpu",
+            "decoder": "NVDEC",
+            "filters": "无需滤镜",
+            "encoder": "NVENC",
+            "summary": "NVDEC 解码 → NVENC 编码",
+            "reason": ""
+          },
+          "resume": {
+            "enabled": true,
+            "saved": 0,
+            "reused": 0,
+            "total": 4,
+            "summary": ""
+          },
+          "mode": "quality",
+          "adaptive": false,
+          "cpu_decisions": [],
+          "parent": {
+            "cpu_ms": 468.75,
+            "read_ops": 4343,
+            "write_ops": 35,
+            "read_bytes": 613890112,
+            "write_bytes": 154197,
+            "peak_working_set_bytes": 36352000
+          },
+          "children": {
+            "processes": [
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 5949.7213,
+                "cpu_ms": 6281.25,
+                "peak_working_set_bytes": 751951872,
+                "read_bytes": 218414491,
+                "write_bytes": 154085685,
+                "read_ops": 16801,
+                "write_ops": 17176
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 6088.5821,
+                "cpu_ms": 7062.5,
+                "peak_working_set_bytes": 752435200,
+                "read_bytes": 232239449,
+                "write_bytes": 153813354,
+                "read_ops": 19973,
+                "write_ops": 19152
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 5966.7531,
+                "cpu_ms": 6625.0,
+                "peak_working_set_bytes": 751558656,
+                "read_bytes": 218833401,
+                "write_bytes": 154019918,
+                "read_ops": 18462,
+                "write_ops": 18097
+              },
+              {
+                "executable": "ffmpeg.exe",
+                "role": "encode",
+                "returncode": 0,
+                "elapsed_ms": 6124.7768,
+                "cpu_ms": 7000.0,
+                "peak_working_set_bytes": 752685056,
+                "read_bytes": 229164395,
+                "write_bytes": 153719781,
+                "read_ops": 17707,
+                "write_ops": 14555
+              },
+              {
+                "executable": "ffprobe.exe",
+                "role": "probe",
+                "returncode": 0,
+                "elapsed_ms": 82.2568,
+                "cpu_ms": 62.5,
+                "peak_working_set_bytes": 44478464,
+                "read_bytes": 5260860,
+                "write_bytes": 3458,
+                "read_ops": 31,
+                "write_ops": 4
+              }
+            ],
+            "total": {
+              "count": 5,
+              "cpu_ms": 27031.25,
+              "read_bytes": 903912596,
+              "write_bytes": 615642196,
+              "read_ops": 72974,
+              "write_ops": 68984,
+              "peak_working_set_bytes": 752685056
+            },
+            "by_executable": {
+              "ffmpeg.exe": {
+                "count": 4,
+                "cpu_ms": 26968.75,
+                "read_bytes": 898651736,
+                "write_bytes": 615638738,
+                "read_ops": 72943,
+                "write_ops": 68980,
+                "peak_working_set_bytes": 752685056
+              },
+              "ffprobe.exe": {
+                "count": 1,
+                "cpu_ms": 62.5,
+                "read_bytes": 5260860,
+                "write_bytes": 3458,
+                "read_ops": 31,
+                "write_ops": 4,
+                "peak_working_set_bytes": 44478464
+              }
+            },
+            "by_role": {
+              "encode": {
+                "count": 4,
+                "cpu_ms": 26968.75,
+                "read_bytes": 898651736,
+                "write_bytes": 615638738,
+                "read_ops": 72943,
+                "write_ops": 68980,
+                "peak_working_set_bytes": 752685056
+              },
+              "probe": {
+                "count": 1,
+                "cpu_ms": 62.5,
+                "read_bytes": 5260860,
+                "write_bytes": 3458,
+                "read_ops": 31,
+                "write_ops": 4,
+                "peak_working_set_bytes": 44478464
+              }
+            }
+          },
+          "total": {
+            "cpu_ms": 27500.0,
+            "read_ops": 77317,
+            "write_ops": 69019,
+            "read_bytes": 1517802708,
+            "write_bytes": 615796393
+          },
+          "sha256": "c9284e38491e569d39ab03db2cc99725c3f75682041130a88ef694dadbddd758",
+          "annexb_sha256": "a9b6a959130b7463c1bca370b5abbd3727dfb20c3fa2fb29a4bf8bdb4e98a410",
+          "audio_matches": true,
+          "audio_timing_matches": true,
+          "video_timing_matches": true,
+          "pts_checked": 3600,
+          "version": "1.6.0",
+          "included": true,
+          "decode": {
+            "frames": 3600
+          },
+          "benchmark_json_sha256": "6177606cd41ba3e363b77aee489545e9ab9e424edeb0c4b0ef050667ce807b2d"
+        }
+      }
+    }
+  },
+  "isolated_tests": {
+    "hardware_probe": {
+      "names": [
+        "h264_nvenc",
+        "hevc_nvenc",
+        "av1_nvenc"
+      ],
+      "order": [
+        "old",
+        "new",
+        "new",
+        "old",
+        "new",
+        "old"
+      ],
+      "old": {
+        "elapsed_ms": [
+          585,
+          555,
+          546
+        ],
+        "cpu_ms": [
+          1000,
+          906,
+          875
+        ],
+        "peak_mb": [
+          429,
+          429,
+          429
+        ]
+      },
+      "new": {
+        "elapsed_ms": [
+          349,
+          358,
+          381
+        ],
+        "cpu_ms": [
+          516,
+          562,
+          609
+        ],
+        "peak_mb": [
+          223,
+          222,
+          223
+        ]
+      }
+    },
+    "fragment_write": {
+      "height": 2160,
+      "frames": 240,
+      "bytes": 41254047,
+      "sha256_both": "34e99118e705fbf99fa5e677cba1c2056e9556e5d409f372a423fa6133080628",
+      "ffmpeg_file_writeouts_old": 1261,
+      "ffmpeg_pipe_writeouts_new": 1261,
+      "unbuffered_file_writes_new": 79,
+      "block_bytes": 524288
+    },
+    "resume": {
+      "test": "new-nvenc-2160",
+      "stop_after": 3,
+      "total": 4,
+      "checkpoint_bytes": 460000760,
+      "reused": 3,
+      "encoded_after_resume": 1,
+      "same_file_identity": true,
+      "recovery_copy_calls": 0,
+      "remaining_seconds": 6.576279,
+      "output_bytes": 613341529,
+      "same_annexb": true,
+      "audio_and_timing_ok": true
+    },
+    "forced_overshoot": {
+      "test": "1080p NVENC, size mode. Inflated video bitrate injected into first attempt only.",
+      "normal_kbps": 3917,
+      "injected_kbps": 9600,
+      "completed_parts_first": 2,
+      "retry_kbps": 3636,
+      "completed_parts_retry": 4,
+      "target_bytes": 60000000,
+      "output_bytes": 55813980,
+      "audio_and_timing_ok": true
+    }
+  }
+}

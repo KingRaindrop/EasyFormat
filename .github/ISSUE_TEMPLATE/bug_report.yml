@@ -1,0 +1,37 @@
+name: "问题反馈 / Bug report"
+description: "请用脱敏信息描述如何复现问题。Please remove private information."
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这是公开的讨论。请勿附上原始日志、文件路径、访问凭据、个人信息或私有媒体。
+        This is public. Omit credentials, paths, raw logs, personal details and private media.
+  - type: input
+    id: version
+    attributes:
+      label: "EasyFormat 版本 / Version"
+      placeholder: "1.7.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: "发行方式 / Edition"
+      options:
+        - "安装版 / Installer"
+        - "便携版 / Portable"
+        - "源码 / Source"
+  - type: textarea
+    id: steps
+    attributes:
+      label: "复现步骤 / Steps to reproduce"
+      description: "请提供文件格式与所选设置。Include media formats and settings."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "预期和实际结果 / Expected and actual results"
+      description: "如有错误，可提供脱敏后的错误码。Include sanitized error codes if available."
+    validations:
+      required: true

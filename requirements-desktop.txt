@@ -1,0 +1,9 @@
+# Native Qt Widgets, local IPC and SVG rendering.
+PySide6-Essentials>=6.8,<7
+# Desktop conversion settings, batch requests and recovery records.
+pydantic>=2.7,<3
+# Image, PDF, and Office conversion engines used by the core.
+Pillow>=10,<13
+PyMuPDF>=1.24,<2
+python-docx>=1.1,<2
+openpyxl>=3.1,<4

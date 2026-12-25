@@ -1,0 +1,128 @@
+ext-pdf|文档与PDF|固定版式|PDF|pdf|页面文档|固定分页、嵌入字体、矢量、文字与栅格混排|P2|qpdf（页面操作）；PDFium（渲染）；OCRmyPDF（扫描件文字层）|Office 导出 PDF 是排版渲染；PDF 转 Office 或提取表格并非无损逆向；扫描件 OCR 需语言模型和人工校对；不执行脚本、不绕过加密|https://ocrmypdf.readthedocs.io/en/latest/introduction.html
+ext-pdfa|文档与PDF|固定版式|PDF/A|pdf|归档规范|同为 PDF 的长期保存子集，具有不同版本及符合级别|P3|Ghostscript（按配置生成）；veraPDF（验证）|不能按后缀区分普通 PDF；生成后须验证具体档次，转换可能改变链接、元数据或签名|https://www.loc.gov/preservation/digital/formats/fdd/text_fdd.shtml
+ext-xps|文档与PDF|固定版式|XPS / OpenXPS|xps,oxps|页面文档|固定页面标记及字体等资源打包|P3|GhostXPS（渲染或输出 PDF）|区分旧版 XPS 与 OpenXPS；渲染不等同于恢复可编辑文档|https://www.loc.gov/preservation/digital/formats/fdd/text_fdd.shtml
+ext-postscript|文档与PDF|固定版式|PostScript|ps|页面描述程序|打印和排版的页面描述语言，可包含可执行指令|R|独立工具（隔离的 Ghostscript 工作流）|默认只识别；禁止自动执行不可信页面程序或访问外部资源|https://www.loc.gov/preservation/digital/formats/fdd/text_fdd.shtml
+ext-docx|文档与PDF|文字处理|Word 文档（DOCX）|docx|可编辑文档|Office Open XML 文字文档，含样式、章节和资源|P2|LibreOffice Writer；Pandoc（语义导出）|复杂表格、字体、批注和修订可能改变；Pandoc 不保留精密分页|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-doc|文档与PDF|文字处理|Word 97–2003 文档（DOC）|doc|可编辑文档|旧版 Word 二进制文档|P2|LibreOffice Writer（按实际版本验证）|确认内部是 Word 还是其他旧变体；宏禁用，版式及嵌入对象需抽检|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-docm|文档与PDF|宏启用文档|Word 宏文档（DOCM）|docm|宏启用文档|含可选 VBA 的 Office Open XML 文档|R|独立工具（受控 Office/LibreOffice 预检）|禁止运行宏；不承诺 VBA、签名或嵌入对象的往返保留|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-odt|文档与PDF|文字处理|OpenDocument Text|odt|可编辑文档|ODF 文字文档，支持样式、修订及公式对象|P2|LibreOffice Writer；Pandoc（语义导出）|Office 往返需抽检分页、公式和字体；不刷新外部链接|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-rtf|文档与PDF|文字处理|Rich Text Format|rtf|可编辑文档|带控制词、文本样式和可选对象的文档|P2|LibreOffice Writer；Pandoc（语义导出）|不执行或激活嵌入对象；复杂表格和动态字段需校对|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-pages|文档与PDF|文字处理|Apple Pages|pages|应用专用文档|iWork 文档；存储结构随版本变化|P3|Pages（优先原软件导出）；LibreOffice Writer（部分版本导入）|不承诺生成 Pages 或完整往返；检查预览图与正式内容的区别|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-wpd|文档与PDF|文字处理|WordPerfect|wpd|可编辑文档|旧办公文档，含专用排版控制|P3|LibreOffice Writer（libwpd 导入）|复杂宏、特殊字体和旧字符映射可能无法迁移|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-hwp|文档与PDF|文字处理|Hangul HWP|hwp|应用专用文档|韩文办公文件，多个二进制世代|P3|Hancom Office（原软件导出）；LibreOffice（限核验过的旧版输入）|不能仅用后缀推断版本；后续变体或加密文件须另行处理|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-pptx|文档与PDF|演示|PowerPoint 演示文稿（PPTX）|pptx|可编辑演示文稿|幻灯片、母版、讲者注释、动画与媒体|P2|LibreOffice Impress|导出 PDF 只保留静态页面；动画、字体和音视频不保证往返|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-ppt|文档与PDF|演示|PowerPoint 97–2003 演示文稿（PPT）|ppt,pps|可编辑演示文稿|旧二进制幻灯片和自动播放变体|P2|LibreOffice Impress（核验版本）|不以播放方式打开 PPS；禁用宏与 OLE，检查母版及过渡效果|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-odp|文档与PDF|演示|OpenDocument Presentation|odp|可编辑演示文稿|ODF 演示文稿，含母版及演示设置|P2|LibreOffice Impress|检查动画、讲者注释和链接媒体；静态版式不包含演示行为|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-keynote|文档与PDF|演示|Apple Keynote|key|应用专用演示文稿|iWork 演示文稿，版本和对象特性差异较大|P3|Keynote（原软件导出）；LibreOffice Impress（部分输入）|仅靠后缀不识别 Keynote；不承诺输出 Keynote 或保留动画|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-vsdx|文档与PDF|图表文档|Visio Drawing|vsdx,vsd,vdx|可编辑图表|流程图、连接线、图层和模板资源|P3|LibreOffice Draw（导入）；Microsoft Visio（高保真导出）|版本差异大；编辑对象、连接关系和形状数据可能退化|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-ms-project|文档与PDF|项目计划|Microsoft Project Plan|mpp|项目计划文件|专用项目计划，包含任务、资源、日历及依赖|R|独立工具（Microsoft Project 或 MPXJ 只读识别）|MPP 与 Musepack 音频同后缀，须按内容识别；表格导出不保留完整调度模型|https://support.microsoft.com/en-us/project/file-formats-supported-by-project-desktop
+ext-epub|电子书|开放电子书|EPUB|epub|电子书容器|OCF ZIP 封装内容、目录、阅读顺序和资源，可用固定版式|P2|calibre ebook-convert；EPUBCheck（验证）|不绕过 DRM；固定版式、脚本和媒体叠加需独立策略，不能按普通 ZIP 重打包|https://www.w3.org/TR/epub-33/
+ext-mobi|电子书|旧版阅读器|Mobipocket|mobi|电子书容器|早期 Kindle 常见，可含 Mobi6 或 KF8 等变体|P2|calibre ebook-convert|先确认内部变体及设备兼容；不绕过 DRM，目录和样式可能变化|https://manual.calibre-ebook.com/faq.html
+ext-azw|电子书|Kindle 系列|Kindle AZW|azw|电子书容器|后缀可能对应不同 Kindle 内部格式|P3|calibre ebook-convert（无 DRM 输入，按内部格式）|不能仅凭后缀区分 Mobi6、KF8 和其他变体；不作为通用输出预设|https://manual.calibre-ebook.com/faq.html
+ext-azw3|电子书|Kindle 系列|Kindle Format 8|azw3|电子书容器|KF8 支持比旧 MOBI 更丰富的布局|P2|calibre ebook-convert（无 DRM 文件）|核对目标设备接受的交付方式；不支持固定版式或加密文件通转|https://manual.calibre-ebook.com/faq.html
+ext-fb2|电子书|开放电子书|FictionBook 2|fb2,fbz|结构化电子书|XML 正文、描述和资源；FBZ 为压缩变体|P3|calibre（FBZ 入、FB2 入出）；Pandoc（FB2）|不能用普通 ZIP 规则生成语义正确的书；检查封面、脚注及章节|https://manual.calibre-ebook.com/faq.html
+ext-cbz|电子书|图像页与漫画|Comic Book ZIP|cbz|页面图像归档|ZIP 中按顺序存放漫画页图片|P2|7-Zip（打包）；calibre（转电子书）|页序和阅读方向需验证；无文字层时转文本需要另行 OCR|https://manual.calibre-ebook.com/faq.html
+ext-cbr|电子书|图像页与漫画|Comic Book RAR|cbr|页面图像归档|RAR 中存放漫画页图片|P3|7-Zip（仅解包）；calibre（导入）|不保证 RAR 生成，仅建议提取或转 CBZ；校验页序和解包路径|https://manual.calibre-ebook.com/faq.html
+ext-djvu|电子书|图像页与漫画|DjVu|djvu,djv|固定版式文档|压缩扫描页面，可有隐藏文字层|P3|DjVuLibre（渲染）；calibre（仅导入具文字层的文件）|只栅格化不产生可搜索文本；缺文字层需 OCR|https://manual.calibre-ebook.com/faq.html
+ext-chm|电子书|帮助文档|Compiled HTML Help|chm|编译 HTML 容器|封装 HTML 页面、目录、索引及关联资源|P3|7-Zip（仅解包）；calibre（导入）|避免系统帮助宿主打开不可信 CHM；禁用脚本与外部访问|https://www.7-zip.org/
+ext-xlsx|表格与数据|工作簿|Excel 工作簿（XLSX）|xlsx|工作簿|OOXML 单元格、样式、公式和多工作表|P2|LibreOffice Calc；openpyxl（结构读写）|转 CSV 需选表；公式、前导零、日期、透视表和外链须明确策略|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-xls|表格与数据|工作簿|Excel 97–2003 工作簿（XLS）|xls|工作簿|以 BIFF 为主的旧式 Excel 二进制文档|P2|LibreOffice Calc；xlrd（数据读取）|读表数据和完整迁移不同；宏禁用，旧式日期及外部链接需核查|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-xlsm|表格与数据|宏启用工作簿|Excel 宏工作簿（XLSM）|xlsm|宏启用工作簿|OOXML 表格可包含 VBA、控件与签名|R|独立工具（受控 Office/LibreOffice 预检）|不执行宏、不刷新外链；不承诺保持宏签名及 VBA 行为|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-xlsb|表格与数据|工作簿|Excel 二进制工作簿（XLSB）|xlsb|工作簿|压缩包内以二进制记录为主的 Excel 工作簿|P3|LibreOffice Calc（输入）；pyxlsb（读值）|不能假定写回 XLSB；读缓存值不等于计算公式，可能含外链或宏|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-ods|表格与数据|工作簿|OpenDocument Spreadsheet|ods|工作簿|以 OpenDocument 封装多工作表和公式|P2|LibreOffice Calc|公式方言、日期和图表可能变化；CSV 只保存选择的表数据|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-numbers|表格与数据|工作簿|Apple Numbers|numbers|应用专用工作簿|一张画布可包含多张表及图表|P3|Numbers（原软件导出）；LibreOffice Calc（部分输入）|明确导出表对象和坐标；不承诺生成 Numbers|https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html
+ext-csv|表格与数据|分隔文本|CSV|csv|表格记录文本|按列分隔、可含引用字段和跨行字段|P2|Python csv；PyArrow CSV|显式选择字符集、分隔符、引用、空值和类型；输出给表格软件时防止公式注入|https://www.loc.gov/preservation/digital/formats/fdd/dataset_fdd.shtml
+ext-tsv|表格与数据|分隔文本|TSV|tsv|表格记录文本|用制表符区分数据列|P2|Python csv（配置 TSV 方言）|确认转义与换行策略；精度、公式前缀和前导零不得静默改变|https://www.loc.gov/preservation/digital/formats/fdd/dataset_fdd.shtml
+ext-parquet|表格与数据|列式数据|Apache Parquet|parquet|列式数据文件|压缩、列统计、嵌套字段及物理与逻辑类型|P2|PyArrow Parquet；DuckDB|转文本可能失去时区、十进制定点精度和嵌套结构；GeoParquet 要保留空间元数据|https://parquet.apache.org/docs/file-format/
+ext-arrow|表格与数据|列式数据|Arrow IPC / Feather V2|arrow,feather|列式数据文件|保留秩序、类型与字典编码，可用文件或流两种封装|P3|PyArrow IPC / Feather|不要将 IPC 流当文件索引；早期 Feather V1 和扩展类型须分别辨认|https://arrow.apache.org/docs/format/Columnar.html
+ext-dbf|表格与数据|旧式数据表|dBASE 表|dbf|二进制表格|固定宽度字段及版本相关的 memo 外置文件|P3|GDAL/OGR；dbfread（读取）|字符集和字段宽度可能不明；Shapefile 的 DBF 是配套文件，不能单独改写|https://www.loc.gov/preservation/digital/formats/fdd/dataset_fdd.shtml
+ext-sqlite|表格与数据|数据库文件|SQLite|sqlite,sqlite3,db|关系数据库|单体页式数据库，可能伴随 WAL 与 SHM|P3|SQLite（只读表导出或独立迁移）|不是通用文件转换；保留一致快照，显式映射主外键、视图、触发器及列类型|https://www.loc.gov/preservation/digital/formats/fdd/dataset_fdd.shtml
+ext-access|表格与数据|数据库文件|Microsoft Access|mdb,accdb|关系数据库|Jet/ACE 表和数据库应用对象容器|P3|Microsoft Access/ACE ODBC（只读导出）|报表、表单、查询方言和宏不能用 CSV 保存；禁用主动内容，密钥只由用户提供|https://www.loc.gov/preservation/digital/formats/fdd/dataset_fdd.shtml
+ext-pgdump|表格与数据|数据库备份|PostgreSQL 自定义转储|dump,backup|数据库备份|工具专用对象目录和表数据，常有压缩|R|pg_restore（仅查看清单）|扩展名不固定且易误判；不运行转储中的语句；恢复是隔离、版本相关的管理操作|https://www.postgresql.org/docs/current/app-pgdump.html
+ext-sql|表格与数据|数据库备份|SQL 文本转储|sql|数据库脚本|数据库方言相关的 DDL、DML 和对象定义|R|独立工具（文本检查）|禁止自动执行；表结构、方言、约束、扩展和权限无通用映射|https://www.postgresql.org/docs/current/app-pgdump.html
+ext-spss|表格与数据|统计数据|SPSS System Data|sav,zsav|统计数据集|变量标签、值标签、自定义缺失值|P3|ReadStat / pyreadstat|SAV 后缀也用于其他应用；转 CSV 时单独保留标签和缺失定义|https://www.loc.gov/preservation/digital/formats/fdd/dataset_fdd.shtml
+ext-zip|压缩与归档|归档容器|ZIP / ZIP64|zip|多文件归档|按成员存储或压缩的容器，不等于 Deflate 算法|P2|7-Zip；Python zipfile（常用方法）|枚举合法路径并限制总膨胀量；加密 ZIP 与分卷需单列；Office/EPUB 不能当普通 ZIP 重打包|https://www.loc.gov/preservation/digital/formats/fdd/aggregate_fdd.shtml
+ext-7zip|压缩与归档|归档容器|7z|7z|多文件归档|可用 LZMA/LZMA2 等方法，支持固实归档与 AES|P2|7-Zip（归档与解归档）|固实块的单文件提取成本可能较高；密码不记录，归档不执行|https://www.7-zip.org/
+ext-rar|压缩与归档|归档容器|RAR|rar|多文件归档|不同世代和分卷方式，可加密|P2|7-Zip（仅解包）；RARLAB RAR（许可确认后才考虑生成）|不能用 7-Zip 生成 RAR；分卷不全或无有效密码须停止|https://www.7-zip.org/
+ext-tar|压缩与归档|归档容器|TAR|tar|多文件归档|顺序打包文件、路径和元数据，TAR 本体不压缩|P2|libarchive/bsdtar；Python tarfile|兼容 ustar、GNU、pax 差异；拒绝越界路径、不安全链接及设备条目|https://www.loc.gov/preservation/digital/formats/fdd/aggregate_fdd.shtml
+ext-tar-gzip|压缩与归档|复合归档|TAR + gzip|tar.gz,tgz|压缩归档|gzip 压缩外壳内含 TAR 成员归档|P2|libarchive/bsdtar|只解 gzip 得到 TAR，不直接得到目录；两层均需校验与配额限制|https://www.loc.gov/preservation/digital/formats/fdd/aggregate_fdd.shtml
+ext-tar-zstd|压缩与归档|复合归档|TAR + Zstandard|tar.zst,tzst|压缩归档|用 Zstandard 压缩 TAR 字节流|P3|libarchive/bsdtar（启用 zstd）|Zstandard 帧不含 TAR 目录索引；限制解压窗口和总输出|https://www.rfc-editor.org/info/rfc8878/
+ext-gzip|压缩与归档|压缩流|gzip|gz|压缩字节流|Deflate 压缩成员，可拼接多个成员|P2|gzip（命令行）；Python gzip|不是目录归档；解压内容按真实格式识别，不能按后缀猜测|https://www.loc.gov/preservation/digital/formats/fdd/aggregate_fdd.shtml
+ext-bzip2|压缩与归档|压缩流|bzip2|bz2|压缩字节流|分块压缩的数据流|P3|bzip2；Python bz2|不提供文件树；限制展开体积与执行时长|https://www.loc.gov/preservation/digital/formats/fdd/aggregate_fdd.shtml
+ext-xz|压缩与归档|压缩流|XZ|xz|压缩字节流|通常使用 LZMA2 压缩，支持索引和完整性校验|P3|XZ Utils；Python lzma|与旧 LZMA Alone 区分；限制字典和输出体积|https://www.7-zip.org/
+ext-zstd|压缩与归档|压缩流|Zstandard|zst,zstd|压缩字节流|基于帧的无损压缩，可需要外部字典|P3|zstd（命令行或 libzstd）|解压需要匹配字典时必须明确提示，不以通用归档打开|https://www.rfc-editor.org/info/rfc8878/
+ext-cab|压缩与归档|归档容器|Microsoft Cabinet|cab|多文件归档|Windows 安装分发常用的压缩容器|P3|7-Zip（仅解包）|不执行内含安装程序；没有全部分卷时不能保证完整解包|https://www.7-zip.org/
+ext-apk|压缩与归档|应用分发包|Android Package|apk|可安装程序包|基于 ZIP 的 Android 应用分发包，可包含签名及可执行代码|R|独立工具（只读元数据识别）|不安装、不执行、不改写或重签；有 ZIP 结构不代表可用普通归档方式生成 APK|https://www.loc.gov/preservation/digital/formats/fdd/aggregate_fdd.shtml
+ext-iso|光盘与虚拟磁盘|光盘镜像|ISO 光盘镜像|iso|光盘镜像|常见为 ISO 9660 或 UDF，可能有引导结构|P3|7-Zip（只取文件）；xorriso（专用镜像创建）|文件提取和可引导 ISO 制作是不同操作；不自动挂载或执行|https://www.7-zip.org/
+ext-dmg|光盘与虚拟磁盘|系统镜像|Apple Disk Image|dmg|磁盘镜像|Apple 磁盘映像，可封有文件系统和压缩负载|P3|hdiutil（macOS）；7-Zip（部分镜像只取文件）|DMG 转 ISO 不保证可挂载或启动；区分文件系统、加密与分区|https://www.qemu.org/docs/master/system/images.html
+ext-wim|光盘与虚拟磁盘|系统镜像|Windows Imaging Format|wim,swm|文件级系统镜像|可含多份系统镜像、去重及分卷|P3|DISM；7-Zip（归档级操作）|目录解包不等于可部署镜像；需核查索引、分卷和安全描述符|https://www.7-zip.org/
+ext-raw-disk|光盘与虚拟磁盘|虚拟磁盘|Raw Disk Image|img,raw|块设备镜像|按扇区排列的裸字节，不自证文件系统或分区|P3|qemu-img（明确指定输入子类型时）|后缀也可表示图像或其他数据；不触及物理盘，不自动挂载|https://www.qemu.org/docs/master/system/images.html
+ext-vhd|光盘与虚拟磁盘|虚拟磁盘|Microsoft VHD|vhd|块设备镜像|旧式虚拟硬盘，存在固定、动态和差分形态|P3|qemu-img（受支持的 VHD 子型）|快照链、启动和扇区兼容性不由格式切换保证|https://www.qemu.org/docs/master/system/images.html
+ext-vhdx|光盘与虚拟磁盘|虚拟磁盘|Microsoft VHDX|vhdx|块设备镜像|Hyper-V 虚拟硬盘，含日志及更大的容量范围|P3|qemu-img；Hyper-V 工具（差分盘）|禁止处理活跃镜像；核对父盘、稀疏区域及目标虚拟机可启动性|https://www.qemu.org/docs/master/system/images.html
+ext-vmdk|光盘与虚拟磁盘|虚拟磁盘|VMware VMDK|vmdk|块设备镜像|可拆分数据区，描述符可指向外部文件和父映像|P3|qemu-img（受支持的 VMDK 子型）|不得自动跟随不可信引用；缺描述符或父盘时拒绝处理|https://www.qemu.org/docs/master/system/images.html
+ext-qcow2|光盘与虚拟磁盘|虚拟磁盘|QEMU QCOW2|qcow2|块设备镜像|写时复制、可稀疏、可有快照、后备文件或加密|P3|qemu-img（离线镜像）|普通导出不保留完整快照史；禁止自动访问任意后备路径或绕过加密|https://www.qemu.org/docs/master/system/images.html
+ext-ttf|字体|桌面字体|TrueType / OpenType TrueType|ttf|单字体|sfnt 表和二次曲线轮廓，可带提示或可变轴|P3|fontTools（表操作、WOFF 封装或子集）|检查许可证；不能把重新封装承诺为与 CFF 轮廓互转|https://learn.microsoft.com/en-us/typography/opentype/spec/
+ext-otf|字体|桌面字体|OpenType CFF / CFF2|otf|单字体|常用 CFF 或 CFF2 轮廓及 OpenType 排版表|P3|fontTools；FontForge（明确轮廓转换）|以字体表判断轮廓；轮廓转换可能损失提示、布局特性或可变轴|https://learn.microsoft.com/en-us/typography/opentype/spec/
+ext-ttc|字体|桌面字体|TrueType / OpenType Collection|ttc,otc|多字体集合|多个字体面可共享表|P3|fontTools TTCollection|导出前选字体面；各面实际轮廓及嵌入许可可能不同|https://learn.microsoft.com/en-us/typography/opentype/spec/
+ext-woff|字体|网页字体|WOFF|woff|字体包装|对 sfnt 字体表进行可选压缩，可另带元数据|P3|fontTools（WOFF 读写，需 zlib）|不是桌面安装格式；重新封装前确认授权|https://www.w3.org/TR/WOFF/
+ext-woff2|字体|网页字体|WOFF2|woff2|字体包装|经预处理和 Brotli 压缩的网页字体包装|P3|fontTools + Brotli；Google woff2|解包并不赋予再分发权；可变轴、彩色表和签名需验证|https://www.w3.org/TR/WOFF2/
+ext-gltf|三维与CAD|场景交换|glTF 2.0|gltf|场景描述|JSON 场景数据，可引用二进制缓冲区和纹理|P2|Blender glTF 插件；glTF-Transform|检查外置纹理、骨骼、动画、材质和扩展；只允许获授权本地引用|https://github.com/KhronosGroup/glTF
+ext-glb|三维与CAD|场景交换|Binary glTF|glb|二进制场景容器|JSON 块和可选二进制块封装|P2|Blender glTF 插件；glTF-Transform|打包后仍需检查外部 URI 和扩展；确认目标查看器支持|https://github.com/KhronosGroup/glTF
+ext-obj|三维与CAD|多边形网格|Wavefront OBJ|obj|网格|通常为文本顶点、法向、UV 和多边形组|P2|Blender；Assimp（按构建）|材质依赖 MTL 与外置纹理；OBJ 无通用骨骼动画，不等同 Windows COFF 对象文件|https://www.loc.gov/preservation/digital/formats/fdd/design3D_fdd.shtml
+ext-ply|三维与CAD|多边形网格|Stanford PLY|ply|网格或点集|可保存顶点属性和面，有文本与二进制布局|P3|Blender（网格）；PDAL（点集）|先分辨点云与网格；导出时检查顶点颜色、属性和单位|https://www.loc.gov/preservation/digital/formats/fdd/design3D_fdd.shtml
+ext-stl|三维与CAD|三维打印|STL|stl|三角网格|三角化表面，ASCII 或二进制两种形态|P2|Blender；FreeCAD；切片软件|没有标准单位或材质纹理字段；转换后仍需检查流形、尺寸及法向，不能声称可直接打印|https://www.loc.gov/preservation/digital/formats/fdd/design3D_fdd.shtml
+ext-3mf|三维与CAD|三维打印|3D Manufacturing Format|3mf|制造数据包|压缩包内记录单位、网格、材料和制造扩展|P3|lib3mf；支持相应插件的切片软件|检查对材料和制造扩展的支持；不保留专用切片参数时须提示|https://www.loc.gov/preservation/digital/formats/fdd/design3D_fdd.shtml
+ext-fbx|三维与CAD|场景交换|Autodesk FBX|fbx|场景交换文件|网格、层级、骨骼及多种动画信息|P3|Autodesk FBX SDK；Blender（按插件版本）|版本和轴向、比例、材质、绑定行为可能变化；核对授权|https://www.loc.gov/preservation/digital/formats/fdd/design3D_fdd.shtml
+ext-alembic|三维与CAD|场景交换|Alembic|abc|动画缓存|面向几何缓存和时序采样，并非建模历史|P3|Blender Alembic；Alembic SDK|变形结果不包含骨骼绑定、编辑器修改器或完整材质网络|https://www.loc.gov/preservation/digital/formats/fdd/design3D_fdd.shtml
+ext-blend|三维与CAD|项目文件|Blender Project|blend|场景项目|原生项目，可含链接库、资源和脚本|R|Blender（用户显式在独立环境导出）|不自动运行脚本或跟随外部库；不是可通转的场景交换格式|https://www.loc.gov/preservation/digital/formats/fdd/design3D_fdd.shtml
+ext-usd|三维与CAD|场景交换|OpenUSD|usd,usda,usdc|组合场景|ASCII/二进制层、引用、变体和场景合成|P3|OpenUSD；Blender（受支持子集）|转换前确定引用和层级、渲染材料、资产路径及是否扁平化|https://www.loc.gov/preservation/digital/formats/fdd/design3D_fdd.shtml
+ext-usdz|三维与CAD|场景交换|USDZ|usdz|资产包|用于便携分发的 USD 和关联资源包|P3|OpenUSD usdzip；Reality Converter（按平台）|不是任意 ZIP；打包结构、材质和设备扩展需验证|https://www.loc.gov/preservation/digital/formats/fdd/design3D_fdd.shtml
+ext-step|三维与CAD|工程模型|STEP（ISO 10303-21）|step,stp,p21|工程交换模型|可表示 B-rep、装配结构及不同应用协议|P3|Open CASCADE / FreeCAD|确认 AP 变体、单位、公差、图层和装配；输出网格会丢参数与曲面|https://www.loc.gov/preservation/digital/formats/fdd/design3D_fdd.shtml
+ext-ifc|三维与CAD|建筑信息模型|Industry Foundation Classes|ifc,ifczip|BIM 模型|实体模型、地理定位、分类与属性集|P3|IfcOpenShell（按 IFC 世代）|保留关系和属性集需专门映射；几何导出不等同保留 BIM|https://www.loc.gov/preservation/digital/formats/fdd/design3D_fdd.shtml
+ext-dxf|三维与CAD|工程图纸|AutoCAD DXF|dxf|CAD 绘图|面向实体、图层、块的 CAD 交换，分文本与二进制|P3|ezdxf（受支持版本）；AutoCAD（完整工作流）|复杂实体、注释、代理对象有损；不能当作普通图像或无 CRS 地图直接写出|https://gdal.org/en/stable/drivers/vector/index.html
+ext-dwg|三维与CAD|工程图纸|AutoCAD DWG|dwg|CAD 绘图|原生图纸，涉及二进制版本、块、代理实体和外参|P3|AutoCAD；ODA File Converter（按版本及许可）|GDAL 的 DWG 驱动只读；输出及版本降级需独立工具，不自动加载外参|https://gdal.org/en/stable/drivers/vector/index.html
+ext-geotiff|GIS与点云|空间栅格|GeoTIFF|tif,tiff|地理参考栅格|在 TIFF 中含空间参考和定位信息|P3|GDAL GTiff（按扩展探测地理标签）|普通 TIFF 同后缀；保持 CRS、NoData、波段、像素尺度与精度|https://www.ogc.org/standards/geotiff/
+ext-cog|GIS与点云|空间栅格|Cloud Optimized GeoTIFF|tif,tiff|优化地理参考栅格|内部切片及布局适于按需访问|P3|GDAL COG（创建并验证）|不是新后缀；需校验内部概览、压缩与分块布局，不上传数据|https://gdal.org/en/stable/drivers/raster/index.html
+ext-gdal-vrt|GIS与点云|虚拟数据集|GDAL Virtual Raster|vrt|数据集描述|XML 描述可引用其他栅格、算法和外部数据源|R|独立工具（只读元数据检查）|不自动执行像素函数或访问网络与任意本地路径；描述文件并非真实像元|https://gdal.org/en/stable/drivers/raster/index.html
+ext-geojson|GIS与点云|矢量要素|GeoJSON|geojson|空间矢量|JSON 几何及属性，标准经纬顺序|P3|GDAL/OGR GeoJSON；PROJ（重投影）|标准以 WGS 84 经度在前；不要只改 CRS 名称，需检查几何和属性类型|https://gdal.org/en/stable/drivers/vector/index.html
+ext-shapefile|GIS与点云|矢量要素|Esri Shapefile|shp|多文件矢量数据集|通常至少有 SHP、SHX 和 DBF，PRJ/CPG 补充空间参考与编码|P3|GDAL/OGR Shapefile|不要只移动 SHP；字段名、字符集和几何类型受限制，明确处理 CRS|https://gdal.org/en/stable/drivers/vector/index.html
+ext-geopackage|GIS与点云|矢量与栅格容器|GeoPackage|gpkg|地理数据库|基于 SQLite 的矢量、瓦片和扩展容器|P3|GDAL GPKG（矢量或栅格驱动）|显式选择图层及扩展；不是改名 SQLite，不能省略空间参考表|https://gdal.org/en/stable/drivers/vector/index.html
+ext-kml|GIS与点云|地理展示|Keyhole Markup Language|kml|地理展示文档|矢量、样式、网络链接和覆盖物|P3|GDAL/OGR KML 或 LIBKML|拒绝自动获取网络链接；检查样式、高度模式和叠加影像|https://gdal.org/en/stable/drivers/vector/index.html
+ext-kmz|GIS与点云|地理展示|KML Zipped|kmz|地理资源压缩包|KML 与图标、叠加影像等资源的 ZIP 包|P3|GDAL/OGR LIBKML（启用 libkml）|无法保证保留所有样式和链接；解包需要限额及安全路径策略|https://gdal.org/en/stable/drivers/vector/index.html
+ext-gpx|GIS与点云|轨迹与路线|GPS Exchange Format|gpx|空间轨迹|XML 中的航点、路线及带时序的轨迹|P3|GDAL/OGR GPX；GPSBabel|保留时间、高程和分段；厂商扩展或传感器字段不保证往返|https://gdal.org/en/stable/drivers/vector/index.html
+ext-filegdb|GIS与点云|矢量与栅格容器|Esri File Geodatabase|gdb|目录式地理数据库|以目录保存表、几何和地理数据库关系|P3|GDAL OpenFileGDB（按数据类型与版本）|不是单一 db 文件；域、子类型、关系与数据库模式需要单独迁移|https://gdal.org/en/stable/drivers/vector/index.html
+ext-las|GIS与点云|点云|ASPRS LAS|las|点云|记录 LiDAR 点、强度、分类和其他维度|P3|PDAL readers.las / writers.las|处理坐标缩放、偏移、点格式和垂直基准；PDAL 不覆盖波形点格式|https://pdal.io/en/stable/stages/readers.html
+ext-laz|GIS与点云|点云|LASzip LAZ|laz|压缩点云|采用 LASzip 家族压缩的 LAS 数据|P3|PDAL + LAZperf/LASzip（按构建）|普通 LAZ 与 COPC 需按结构区分；保留分类、额外维度及精度|https://pdal.io/en/stable/stages/readers.html
+ext-copc|GIS与点云|点云|Cloud Optimized Point Cloud|copc.laz|分层压缩点云|按八叉树组织的 LAZ 1.4|P3|PDAL readers.copc / writers.copc|同属 LAZ，用头部与 VLR 验证，而不是只读后缀；检查点数据维度|https://pdal.io/en/stable/stages/readers.html
+ext-e57|GIS与点云|点云|ASTM E57|e57|扫描点云|可含多个扫描站、坐标变换和影像|P3|PDAL E57 插件（点云）；libE57Format（专用）|提取点集不等于保留图像、扫描位姿和标定信息|https://pdal.io/en/stable/stages/readers.html
+ext-hdf5|科学与医疗|多维数据|HDF5|h5,hdf5,he5|科学数据容器|分层组、数据集、类型、属性和分块压缩|P3|HDF5 / h5py|须选数据集并维护维度和单位；拒绝自动跟随外部链接和加载未信任的压缩插件|https://www.loc.gov/preservation/digital/formats/fdd/dataset_fdd.shtml
+ext-netcdf|科学与医疗|多维数据|netCDF|nc,nc4,cdf|科学数据容器|自描述的多维变量、维度和属性，常用 CF 约定|P3|netCDF-C；xarray（配 netCDF 后端）|确认版本、时间日历、量纲及掩码；CDF 后缀也可表示 NASA CDF|https://www.loc.gov/preservation/digital/formats/fdd/dataset_fdd.shtml
+ext-grib|科学与医疗|气象数据|GRIB / GRIB2|grib,grb,grib2,grb2|气象数据消息|标准参数表、格网、预报时次与层高|P3|ecCodes（消息）；GDAL（栅格子集）|核查参数表、垂直层及时间区间；导出单张图像不是迁移气象数据|https://gdal.org/en/stable/drivers/raster/index.html
+ext-fits|科学与医疗|天文数据|FITS|fits,fit,fts|科学图像和表格|可包含多 HDU、科学图像、表格及世界坐标|P3|CFITSIO；Astropy|保留测量精度、WCS 和校准头；普通图片只适合展示|https://www.loc.gov/preservation/digital/formats/fdd/dataset_fdd.shtml
+ext-mat|科学与医疗|数值分析|MATLAB MAT-file|mat|数组与变量容器|不同世代包括 Level 5 布局和 HDF5 基础的 v7.3|P3|SciPy（常见 v4/v5 系列）；MATLAB 或 h5py（v7.3 子集）|确认内部版本；结构体、对象、稀疏矩阵与专用类型需独立验证|https://www.loc.gov/preservation/digital/formats/fdd/dataset_fdd.shtml
+ext-npy|科学与医疗|数值分析|NumPy NPY|npy|单数组文件|保存形状、数据类型和内存顺序|P3|NumPy（数值数组）|对象数组可含 pickle，禁止解序列化；文本导出须说明数据形状和精度损失|https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html
+ext-npz|科学与医疗|数值分析|NumPy NPZ|npz|数组归档|ZIP 包内含多个命名 NPY 数组|P3|NumPy（数值数组）；ZIP 限额检查|限制展开大小；拒绝 pickle 对象数组，不能把 NPZ 当普通数据表|https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html
+ext-dicom|科学与医疗|医学影像|DICOM Part 10|dcm,dicom|医疗对象文件|影像及非影像 SOP 对象，可含患者信息和多帧|R|独立工具（DCMTK 或 pydicom 元数据检查）|后缀非必需；不按通用图像转换，临床迁移须验证传输语法、空间与剂量等语义；在隔离环境处理隐私及像素内标识|https://www.dicomstandard.org/current
+ext-nifti|科学与医疗|医学影像|NIfTI-1|nii,nii.gz,hdr|神经影像数据|单文件或配套 HDR/IMG，含体素数据与空间仿射|P3|NiBabel（科研专用）|HDR 后缀非专用；须验证配对、仿射、体素尺度、定向和保密策略|https://nifti.nimh.nih.gov/nifti-1/
+ext-eml|邮件与日历|单封邮件|EML|eml|互联网单邮件|Internet Message Format 加 MIME 正文及附件|P3|Python email（结构解析）|仅以隔离文本方式预览；屏蔽远程图片、HTML 脚本及附件主动内容|https://www.loc.gov/preservation/digital/formats/fdd/email_fdd.shtml
+ext-msg|邮件与日历|单封邮件|Outlook MSG|msg|Outlook 单项|MAPI 属性和复合文件结构，可表示邮件或其他 Outlook 项|P3|extract-msg（读取）；Outlook（原软件迁移）|不能将所有 MSG 视作纯邮件；检查附件封装及 RTF/HTML 内容|https://www.loc.gov/preservation/digital/formats/fdd/email_fdd.shtml
+ext-mbox|邮件与日历|邮箱归档|MBOX 家族|mbox,mbx|邮件集合|顺序存放多封邮件，有多种转义和分隔变体|P3|Python mailbox（按变体验证）|无后缀也常见；需识别 mboxrd 等变体，不用简单文本替换做拆分|https://www.loc.gov/preservation/digital/formats/fdd/email_fdd.shtml
+ext-pst|邮件与日历|邮箱归档|Outlook Personal Storage Table|pst|邮箱容器|Outlook 邮件、联系人、日历和文件夹数据|P3|libpff / Outlook（独立导出）|不同版本对象映射不等价；不承诺生成 PST，不自动打开附件或上传联系人|https://www.loc.gov/preservation/digital/formats/fdd/email_fdd.shtml
+ext-ics|邮件与日历|日历交换|iCalendar|ics,ifb|日历或忙闲数据|支持重复规则、例外、提醒、时区和忙闲信息|P3|Python icalendar（本地解析与导出）|通用 CSV 不表达完整规则；不能自动发送邀请、激活提醒或访问 URL|https://www.rfc-editor.org/info/rfc5545/
+ext-vcard|邮件与日历|联系人交换|vCard|vcf,vcard|联系人文档|可有多地址、电话号码、头像和扩展属性|P3|vobject（按版本核验）|VCF 后缀也用于科学变异数据；不得自动下载头像或同步隐私数据|https://www.rfc-editor.org/info/rfc6350/
+ext-txt|文本与交换|纯文本|Plain Text|txt,text|字符文本|编码和换行风格由文件或上下文决定|P2|Python codecs；ICU|显式指定或验证编码，防止乱码和替代字符；不是结构化文档|https://pandoc.org/MANUAL.html
+ext-markdown|文本与交换|轻量标记|Markdown|md,markdown|结构化文本|标题、列表、代码及按方言启用的扩展|P2|Pandoc（明确输入和输出方言）|方言差异可导致表格或脚注退化；禁止执行代码块及自动加载外部资源|https://pandoc.org/MANUAL.html
+ext-rst|文本与交换|轻量标记|reStructuredText|rst|结构化文本|指令、角色、交叉引用及文档结构|P3|Pandoc；Docutils（禁用原始指令和文件插入）|不执行任意 Sphinx 扩展；专用指令、角色和索引可能无法转换|https://pandoc.org/MANUAL.html
+ext-asciidoc|文本与交换|轻量标记|AsciiDoc|adoc,asciidoc|结构化文本|带属性、交叉引用和文档包含机制|P3|Asciidoctor（受限渲染）；Pandoc（按已装版本验证）|禁用不可信包含、脚本与扩展；不要默认获取 URL|https://pandoc.org/MANUAL.html
+ext-html|文本与交换|网页与标记|HTML / XHTML|html,htm,xhtml|标记文档|网页结构、样式、引用与可能的主动内容|P2|Pandoc（语义转换）；受限 HTML 渲染器（固定版式）|静态转换禁脚本和网络；不声称保留网页交互或完整 CSS|https://pandoc.org/MANUAL.html
+ext-docbook|文本与交换|网页与标记|DocBook|docbook,xml|领域 XML|技术文档语义，包含章节、交叉引用和对象|P3|Pandoc（支持的子集）|XML 后缀不专用；识别根命名空间，关闭外部实体和未授权的包含|https://pandoc.org/MANUAL.html
+ext-latex|文本与交换|排版源文件|LaTeX|tex|文档源程序|声明与宏描述的排版语言|R|Pandoc（有限静态导入）；独立 TeX 环境（可信编译）|只识别未信任输入，不自动调用编译器，保持 shell escape 和外部文件读取受限|https://pandoc.org/MANUAL.html
+ext-json|文本与交换|结构化交换|JSON|json|结构化数据|对象、数组和标量的文本序列化|P2|Python json；jq（限定表达式）|不要把所有 JSON 当表格；深度、重复键、数值精度与 schema 需验证|https://www.loc.gov/preservation/digital/formats/fdd/dataset_fdd.shtml
+ext-jsonl|文本与交换|结构化交换|JSON Lines|jsonl,ndjson|逐行结构化数据|UTF-8，逐行独立 JSON 值|P2|Python json（逐行）；jq|多行 JSON 文档不是 JSONL；流式限额，记录对象转表须用户指定字段|https://jsonlines.org/
+ext-xml|文本与交换|结构化交换|XML|xml|标记数据|树形元素、属性、命名空间和可能的 DTD|P2|defusedxml（读取）；lxml（受限模式）|关闭外部实体、DTD 及外部取回；转换到 JSON 需要明确元素和属性映射|https://www.loc.gov/preservation/digital/formats/fdd/text_fdd.shtml
+ext-yaml|文本与交换|配置与数据|YAML|yaml,yml|配置与结构化数据|支持类型、锚点、别名和多文档|P3|ruamel.yaml（安全模式）|禁止加载任意对象，限制别名膨胀；JSON 不表达所有 YAML 类型或注释|https://www.loc.gov/preservation/digital/formats/fdd/text_fdd.shtml
+ext-toml|文本与交换|配置与数据|TOML|toml|配置数据|键值、表和时区相关的日期时间类型|P3|Python tomllib（读）；tomlkit（编辑或写）|注释和时间类型不是 JSON 的等价信息；不同 TOML 版本用专门校验|https://toml.io/en/
+ext-cbor|文本与交换|结构化交换|CBOR|cbor|二进制结构化数据|紧凑序列化，可有标签、二进制和非字符串键|P3|cbor2（显式限制解析）|JSON 无法直接保留标签、任意键与字节串；无固定字段模式不得默认转表|https://www.loc.gov/preservation/digital/formats/fdd/dataset_fdd.shtml
+ext-js|文本与交换|脚本识别|JavaScript|js,mjs,cjs|脚本源文件|ECMAScript 程序及不同模块形态|R|独立工具（仅文本/语法识别）|不运行、不加载模块，不作为媒体转换入口|https://www.loc.gov/preservation/digital/formats/fdd/text_fdd.shtml
+ext-typescript|文本与交换|脚本识别|TypeScript / TSX|ts,tsx|程序源文件|带类型的 JavaScript 源代码，可含 JSX|R|独立工具（TypeScript 静态语法识别）|TS 与 MPEG 传输流同后缀，必须按内容识别；不编译、不加载配置或执行代码|https://www.typescriptlang.org/docs/handbook/jsx.html
+ext-pe|文本与交换|程序识别|Windows Portable Executable|exe,dll,sys|可执行映像|Windows 程序、动态库或驱动映像|R|独立工具（仅 PE 容器签名识别）|不转换、不加载、不运行；确认真实文件类型，不仅凭扩展名|https://learn.microsoft.com/en-us/windows/win32/debug/pe-format

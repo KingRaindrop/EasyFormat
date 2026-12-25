@@ -1,0 +1,180 @@
+{
+  "versions": {
+    "baseline": "EasyFormat 1.2.0",
+    "current": "EasyFormat 1.3.0 开发版（启用队列持久化）"
+  },
+  "environment": {
+    "python": "3.13.11",
+    "pyside6": "6.11.1",
+    "pillow": "12.2.0",
+    "ffmpeg": "9.0.2 essentials"
+  },
+  "workload": {
+    "protocol": "同机，首组预热一对后计三对，第二组反序开始再计三对。每次启动独立 Python 进程和离屏 Qt 窗口，偏好与输出目录各自隔离。每组使用同一批输入文件，计时不含启动、生成样本和输出校验。",
+    "images": "1000 张相同的 16×12 纯色 RGB PNG，显示 20 项每页。切至末页，设置单项优先，将 BMP 目标格式应用至其他 999 项并整批转换。",
+    "video": "FFmpeg testsrc2 1920×1080、30 fps、6 秒，另带 48 kHz 正弦音轨。转码选 CPU、libx264、4 线程、CRF 23、balanced 预设和 AAC。",
+    "checks": "12 次运行的 BMP 和 MP4 各自 SHA-256 一致，视频均为 180 帧。新版图片与视频批次均校验队列快照和完成日志，关闭后确认两者已清除。"
+  },
+  "unit": "ms",
+  "metrics": {
+    "import": "同步提交图片路径",
+    "preview": "从导入返回到首轮预览完成",
+    "apply": "批量应用 BMP 设置并等候其余 999 项完成预览",
+    "images": "点击开始至图片批次结束",
+    "image_stages": "同次 import、preview、apply、images 的合计，按每项保留两位小数后求和。未包含翻页、设置优先级和首张切换为 BMP 的时间。",
+    "video": "点击开始至视频转换结束",
+    "max_ui_gap": "图片工作流期间，20 ms Qt 定时器实测的最长心跳间隔，含起止边界"
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "order": [
+        "baseline",
+        "current"
+      ],
+      "baseline": {
+        "import": 25.23,
+        "preview": 1409.4,
+        "apply": 1505.22,
+        "images": 3323.15,
+        "video": 1982.25,
+        "max_ui_gap": 47.21,
+        "image_stages": 6263
+      },
+      "current": {
+        "import": 29.69,
+        "preview": 1470.17,
+        "apply": 1824.03,
+        "images": 4958.24,
+        "video": 3421.9,
+        "max_ui_gap": 62.59,
+        "image_stages": 8282.13
+      }
+    },
+    {
+      "pair": 2,
+      "order": [
+        "current",
+        "baseline"
+      ],
+      "current": {
+        "import": 29.76,
+        "preview": 1590.96,
+        "apply": 1751.76,
+        "images": 4428.21,
+        "video": 2322.61,
+        "max_ui_gap": 53.36,
+        "image_stages": 7800.69
+      },
+      "baseline": {
+        "import": 36.33,
+        "preview": 1966.32,
+        "apply": 1732.03,
+        "images": 4082.58,
+        "video": 2224.31,
+        "max_ui_gap": 61.55,
+        "image_stages": 7817.26
+      }
+    },
+    {
+      "pair": 3,
+      "order": [
+        "baseline",
+        "current"
+      ],
+      "baseline": {
+        "import": 34.08,
+        "preview": 2223.95,
+        "apply": 2050.84,
+        "images": 5086.67,
+        "video": 2218.42,
+        "max_ui_gap": 67.4,
+        "image_stages": 9395.54
+      },
+      "current": {
+        "import": 40.02,
+        "preview": 1936.29,
+        "apply": 1350.55,
+        "images": 3789.46,
+        "video": 2107.32,
+        "max_ui_gap": 80.58,
+        "image_stages": 7116.32
+      }
+    },
+    {
+      "pair": 4,
+      "order": [
+        "current",
+        "baseline"
+      ],
+      "current": {
+        "import": 43.77,
+        "preview": 1670.33,
+        "apply": 1752.9,
+        "images": 4868.11,
+        "video": 1893.07,
+        "max_ui_gap": 56.19,
+        "image_stages": 8335.11
+      },
+      "baseline": {
+        "import": 27.42,
+        "preview": 1380.36,
+        "apply": 1414.88,
+        "images": 3195.67,
+        "video": 1886.22,
+        "max_ui_gap": 44.67,
+        "image_stages": 6018.33
+      }
+    },
+    {
+      "pair": 5,
+      "order": [
+        "baseline",
+        "current"
+      ],
+      "baseline": {
+        "import": 25.56,
+        "preview": 1481.05,
+        "apply": 1497.01,
+        "images": 3423.2,
+        "video": 1770.82,
+        "max_ui_gap": 42.22,
+        "image_stages": 6426.82
+      },
+      "current": {
+        "import": 29.66,
+        "preview": 1390.12,
+        "apply": 1452.43,
+        "images": 3322.37,
+        "video": 2331.57,
+        "max_ui_gap": 59.38,
+        "image_stages": 6194.58
+      }
+    },
+    {
+      "pair": 6,
+      "order": [
+        "current",
+        "baseline"
+      ],
+      "current": {
+        "import": 46.19,
+        "preview": 2017.38,
+        "apply": 1930.18,
+        "images": 4448.89,
+        "video": 2342.64,
+        "max_ui_gap": 68.97,
+        "image_stages": 8442.64
+      },
+      "baseline": {
+        "import": 37.85,
+        "preview": 2007.52,
+        "apply": 1834.04,
+        "images": 4426.38,
+        "video": 2210.04,
+        "max_ui_gap": 53.97,
+        "image_stages": 8305.79
+      }
+    }
+  ]
+}

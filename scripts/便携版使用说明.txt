@@ -1,0 +1,64 @@
+EasyFormat 1.7.1 · Windows 原生便携版 / Windows portable edition
+
+Extract the entire 7z archive and launch EasyFormat.exe. Keep the _internal and engines folders next to the executable. Close older versions first.
+The interface follows your Windows display language by default. Open Settings → General and engines → Interface language to choose English, 简体中文 or Follow system. Changes apply immediately.
+界面默认跟随 Windows 显示语言。在右上角「设置 → 常规与引擎 → 界面语言」中可切换为简体中文或 English，无需重启。
+
+请用支持 7z 的解压工具（如 7-Zip）解压整个文件夹，双击 EasyFormat.exe。请保留 _internal 和随包提供的 engines 文件夹，不要单独移动 EXE。
+请先关闭正在运行的旧版 EasyFormat 窗口，再启动新版。便携包自带 Qt 界面和 Python 运行库，转换任务在本机执行。
+
+1.7.1 持续编码的长任务不再因未完成整片而超时。覆盖前检查音视频首尾，无法确认时保留原件。查看「设置 → 关于」了解更新及许可。自动检查默认关闭，启用后每天最多自动向 GitHub 查询一次。反馈时请移除私人信息。
+Version 1.7.1 keeps long conversions alive while progress continues. When replacement cannot be verified, it keeps your original. See Settings → About for release notes and licenses. Daily checks of GitHub are opt-in. Remove sensitive information from reports.
+ 
+1.7.0 智能分配会参考实际编码速度调整后续分段。符合条件的本地 MP4 断点通过完整性检查后，可在原暂存文件中继续写入。旧版断点、共享文件及其他不适用的任务仍可能需要额外的磁盘空间。
+Version 1.7.0 uses measured encoding speed to adjust upcoming segments. Verified local MP4 checkpoints can resume in place. Allow extra disk space for older checkpoints, shared files and other conversions.
+
+如包内含 FFmpeg，程序会自动检测 engines\ffmpeg\bin；不含时请在设置中选择包含 ffmpeg.exe 和 ffprobe.exe 的目录。
+图片与基础文档引擎包含在应用中；部分 Office 格式需要另装 LibreOffice，或放在 engines\libreoffice 中。
+
+Open Settings → Appearance to choose from 16 accent colors or reset to Sun gold. Open Settings → General and engines → Diagnostic logs to review or copy recent app errors. Up to five reports are kept locally, with no automatic upload.
+「设置 → 外观」提供 16 种主题色，点选即生效，支持亮色和暗色，可随时恢复暖阳金。
+遇到程序异常，可在「设置 → 常规与引擎 → 诊断记录」中查看原因、处理建议和技术详情，或复制详情。诊断记录仅存本机，最多保留 5 条，不会自动上传。底层崩溃如留下有效记录，下次打开时会提示。断电或强制结束进程可能无法留下记录。
+选中转换失败的文件，可查看该任务的错误及可用的处理建议。
+
+If EasyFormat closes unexpectedly and a local queue record is available, the next launch restores the files, settings, priorities and output folder. EasyFormat asks before resuming previously submitted, unfinished tasks. Review the queue first. Permission to replace originals is never restored. Eligible videos can reuse verified segments. After a normal exit, use the video recovery option as before.
+异常退出后，如果本机留有有效记录，下次打开时会自动恢复文件队列、转换参数、优先级和输出位置。程序会先询问是否继续。请核对队列后再确认，只有此前已提交且尚未完成的任务会继续转换。已完成的文件不会重复转换，尚未提交的文件仍留在队列中。
+恢复时不会沿用「覆盖原文件」授权。如需覆盖，请重新勾选并确认。符合断点续转条件的视频会复用已校验的分段，其他任务从头处理。正常退出时自动清除本次队列恢复记录，未完成视频仍可按下方说明手动恢复。
+
+逐轨预览会用文字和颜色标出原样复制、重新编码或拦截。批量导入后优先分析选中的文件。
+队列可容纳 1,000 个本地文件，每页 20 项。开始前右键文件可选「优先转换」。选中一项后，用「应用到同类」批量套用格式与编码参数，请在转换前核对新的预览。
+
+右上角「设置 → 转换与资源」可查看实时负载、调整下批任务的资源分配或恢复默认值。
+• 批次并发默认最多 4 项，可选 1–8 项，程序根据可用核心数和实时负载调节。视频转码与图片合计最多 2 项，智能 CPU、分段、动图转码、文档任务独占。
+• 转换优先级默认正常。CPU 上限设为 100% 表示不限制，低于 100% 时同批所有音视频 FFmpeg 转换和合并进程共享上限。界面、探测、图片和文档不计入。
+• GPU 并发可选 1 或 2 项。编码负载达到阈值（默认 80%）或无读数时暂缓追加 GPU 任务，保留单项运行能力。阈值不会限制单个任务的 GPU 占用。
+
+切换操作模式、格式或视频编码时，选中框会从当前位置继续滑动。重新计算时保留源轨道和勾选状态，清除旧计划的动作和输出预览。可在设置中关闭「操作模式和格式切换动画」。Windows 关闭动画效果时也不播放。
+转换音乐时，请选「明确转码」，再选目标格式、采样率和声道。FLAC 和 WAV 支持精确的 44 kHz（44000 Hz）和常用的 44.1 kHz（44100 Hz）。MP3、M4A 可调目标码率。原样提取保留原始音频参数。
+添加视频后，在「明确转码」中分别选择封装格式和视频编码。不兼容或本机 FFmpeg 缺少的选项会灰显。
+例如将 MP4 里的 H.264 转成 HEVC：封装选 MP4，视频编码选 HEVC (H.265)，确认逐轨预览后再转换。音轨默认复制，只有主动开启音频重编码才会更改。
+「视频加速」默认自动选择。程序会试编码检测 NVIDIA NVENC、Intel QSV 和 AMD AMF。在设置中可查看检测结果或重新检测。也可手动选择 CPU 或可用的硬件编码器。
+选择硬件编码后，程序会自动尝试 GPU 解码、按需缩放和编码。在「视频高级设置」查看实际处理路径。首次 CUDA 缩放可能需要等待驱动编译滤镜。硬件解码或滤镜不兼容时会改用 CPU 处理画面，保留选定的硬件编码器，并显示原因。音频、封装和校验仍在本机 CPU 侧处理。
+常见的单视频轨 H.264、HEVC、VP9 和 AV1 素材可尝试 GPU 全流程。多视频轨、旋转、隔行或部分需要补边的素材会用 CPU 协助。速度、画质和文件大小因素材和设备而异。转换前请核对逐轨预览。
+选择「CPU 软件编码」后默认启用「智能分配线程和分段」。程序在开转时结合片长、分辨率和 CPU 负载制定初始方案，转换期间约每半秒测一次 CPU 和内存，扣除本任务的 FFmpeg 占用。其他任务繁忙时让出资源，空闲后逐步恢复。
+已运行的编码器通过调整可用逻辑核心数响应负载。适合分段的长片会按新预算启动后续分段，已完成的部分无需重算。短片、变帧率、多视频轨或需要改帧率时可整片转换，整片编码的线程参数保持不变。智能分段遇到不兼容的时间轴会改用整片。Windows 无法采样时保留原有分配。
+需要手动控制时，打开「视频高级设置」并取消勾选「智能分配线程和分段」。编码线程数可设 1 至 64，0 表示由编码器分配。单文件分段并行可关闭或设为 2 至 8 段，需保留原始帧率且仅选一条固定帧率视频轨。各段分摊编码线程，手动线程数不能少于段数。HEVC 各段按相同线程数分配，余量保留。分段会增加内存和临时磁盘开销，速度和体积因素材而异。
+断点续转会自动保存已完成的视频分段。取消后可点击「继续转换」。正常退出并重新启动后，在未完成任务处点击「恢复到队列」，核对原文件、设置和输出位置，再点「转换就绪文件」。恢复记录不会自动启动转换。「忽略」只移除记录，不删除文件。
+已开启 CPU 分段的任务和符合条件的 60 秒及以上 CPU 或 GPU 视频可续转。需单条固定帧率视频轨、保留原帧率且支持 MP4 临时封装。短片整片转换、变帧率、多视频轨或修改帧率等情况会从头处理。未完成的片段需重算，最终音频和封装会统一处理。
+断点位于输出目录的 .easyformat-resume 文件夹，内含已编码的画面，可能占用较多磁盘空间。请使用可信的本地文件夹。成功后自动清理对应任务的缓存。若不再需要续转，确认该目录下所有任务已停止后可手动清理此文件夹。请勿将缓存当成最终成品。更换源文件、转换设置、引擎或输出目录可能无法复用旧进度。
+
+视频转码默认使用「智能控制体积」，尽量保留画质并让文件不超过原大小。体积和耗时仅供参考，实际结果受内容和设备影响。超限可自动降低视频码率重试，最多两次，仍超出则保留最小的完整结果并提示。
+在「视频高级设置」中点「展开设置」，可自定义可变或恒定码率、跟随源码率、指定文件大小或使用恒定质量。可调整编码速度、分辨率与帧率。缩放等比适配，必要时补黑边。恒定质量参数越小，画质通常越好，文件也可能增大。
+「目标文件大小」限制整个文件，包括音频与封装，1 MB 等于 1,000,000 字节。目标太小会降低画质。若重试后完整文件仍超限，本项会停止且不写出，请提高目标。压缩率表示相对原文件节省的百分比。
+点击「源文件详情」可查看视频、音频和封装信息，再用「文本报告」或「复制完整报告」分享参数。未报告的数据不做猜测；播放器运行时的滤镜、实时帧率、渲染器和解码输出不属于源文件信息。
+输出默认放在每个源文件旁的「已转换」子目录。点击底部的「原文件夹」，批量任务会分别写到各自的文件夹。也可点「更改」统一指定目录。重名时自动编号。
+在「原文件夹」模式下可勾选「覆盖原文件」，默认关闭，每批都要确认。校验通过后，原件移到 Windows 回收站，可在清空前找到并还原。扩展名相同就沿用原文件名，改格式时保留新扩展名。已有的其他同名文件不会被覆盖。若回收站不可用或无法安全替换，保留原件并另存成品。请留意每一项的结果提示。
+覆盖只支持单一输出。原样提取、排除部分轨道、PDF 拆页及动画图片导出静帧时请保留原件。文档转纯文本、工作表转 CSV 等操作会损失排版或其他工作表，请审慎使用覆盖。恢复任务需重新勾选。
+右键队列可查看源文件参数或从队列移除。移除不会删除源文件。
+Windows 资源管理器的「用 EasyFormat 打开」可在设置中开启，默认关闭。移动或删除便携文件夹前请先关闭该设置。
+如果你的右键菜单仍指向旧版本，请到新版设置中重新开启。
+
+本地构建用的 FFmpeg 是单独运行的辅助程序。随包携带时，其许可证及对应源码说明见 engines\ffmpeg 下的 LICENSE 和 README.txt。
+EasyFormat 自有代码采用 GNU AGPL-3.0-only。详见 _internal\licenses 下的 LICENSE、THIRD_PARTY.md 和 components.json。完整发布需同时提供匹配的源码和依赖源码获取方式。
+EasyFormat is distributed under AGPL-3.0-only, without warranty. See _internal\licenses for notices, dependency versions and license texts. Corresponding source and build instructions belong with each release.
+https://github.com/KingRaindrop/EasyFormat

@@ -1,0 +1,120 @@
+{
+  "amf": {
+    "compiled": [
+      "h264_amf",
+      "hevc_amf",
+      "av1_amf"
+    ],
+    "forced_choice_rejected": [
+      "h264_amf",
+      "hevc_amf",
+      "av1_amf"
+    ],
+    "runtime": [],
+    "skipped": {
+      "av1_amf": "runtime_library_unavailable",
+      "h264_amf": "runtime_library_unavailable",
+      "hevc_amf": "runtime_library_unavailable"
+    },
+    "status": "unavailable",
+    "trials": []
+  },
+  "constrained": {
+    "bytes": 1287288,
+    "commit_limit_bytes": 536870912,
+    "elapsed_ms": 1333,
+    "encoder": "libx264",
+    "encoder_logical_cpu_count": 2,
+    "frames": 120,
+    "launches": 1,
+    "logical_cpu_count": 2,
+    "peak_job_commit_bytes": 274526208,
+    "resize": false,
+    "status": "passed",
+    "threads": 2
+  },
+  "ffmpeg_version": "9.0.2",
+  "fixture": "testsrc2 H.264 1280x720 30fps 4s 120 frames, no audio",
+  "nvenc": {
+    "compiled": [
+      "h264_nvenc",
+      "hevc_nvenc",
+      "av1_nvenc"
+    ],
+    "forced_choice_rejected": [],
+    "runtime": [
+      "h264_nvenc",
+      "hevc_nvenc",
+      "av1_nvenc"
+    ],
+    "skipped": {},
+    "status": "passed",
+    "trials": [
+      {
+        "bytes": 2372112,
+        "elapsed_ms": 427,
+        "encoder": "h264_nvenc",
+        "frames": 120,
+        "launches": 1,
+        "resize": false,
+        "status": "passed",
+        "surface": "cuda"
+      },
+      {
+        "bytes": 1377429,
+        "elapsed_ms": 6443,
+        "encoder": "h264_nvenc",
+        "frames": 120,
+        "launches": 1,
+        "resize": true,
+        "scaler": "scale_cuda",
+        "status": "passed",
+        "surface": "cuda"
+      },
+      {
+        "bytes": 2266307,
+        "elapsed_ms": 485,
+        "encoder": "hevc_nvenc",
+        "frames": 120,
+        "launches": 1,
+        "resize": false,
+        "status": "passed",
+        "surface": "cuda"
+      },
+      {
+        "bytes": 3228518,
+        "elapsed_ms": 561,
+        "encoder": "av1_nvenc",
+        "frames": 120,
+        "launches": 1,
+        "resize": false,
+        "status": "passed",
+        "surface": "cuda"
+      }
+    ]
+  },
+  "platform": "Windows",
+  "qsv": {
+    "compiled": [
+      "h264_qsv",
+      "hevc_qsv",
+      "av1_qsv",
+      "vp9_qsv"
+    ],
+    "forced_choice_rejected": [
+      "h264_qsv",
+      "hevc_qsv",
+      "av1_qsv",
+      "vp9_qsv"
+    ],
+    "runtime": [],
+    "skipped": {
+      "av1_qsv": "device_initialization_failed",
+      "h264_qsv": "device_initialization_failed",
+      "hevc_qsv": "device_initialization_failed",
+      "vp9_qsv": "device_initialization_failed"
+    },
+    "status": "unavailable",
+    "trials": []
+  }
+}

@@ -1,0 +1,119 @@
+vid-mp4|视频|主流容器|MP4|mp4|容器|MPEG-4 / ISO BMFF 家族，可封装多种编码|P0|FFmpeg|兼容性还取决于视频编码、音轨和字幕；不能把 MP4 等同于 H.264|https://ffmpeg.org/ffmpeg-formats.html#mov_002fmp4_002f3gp
+vid-mkv|视频|主流容器|Matroska 视频（MKV）|mkv|容器|多轨、章节、字幕和附件|P0|FFmpeg / MKVToolNix|容器规范有编解码映射，不等于本程序支持全部映射|https://www.matroska.org/technical/codec_specs.html
+vid-mov|视频|主流容器|QuickTime（MOV）|mov,qt|容器|剪辑、手机和专业视频|P0|FFmpeg|MOV 可能是 H.264、HEVC、ProRes 或其他编码；QT 别名不代表已加入桌面导入|https://ffmpeg.org/ffmpeg-formats.html#mov_002fmp4_002f3gp
+vid-webm|视频|主流容器|WebM|webm|容器|Matroska 的受限子集；VP8、VP9、AV1 与 Vorbis、Opus|P0|FFmpeg|不能把 H.264 或 AAC 原样塞进 WebM|https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers#webm
+vid-avi|视频|传统容器|AVI|avi|容器|基于 RIFF；历史上常见 DivX、Xvid、MJPEG|P1|FFmpeg|可尝试导入，不是当前输出目标；不要把旧容器兼容性等同于任意编码可用|https://www.loc.gov/preservation/digital/formats/fdd/fdd000059.shtml
+vid-mpegts|视频|广播与光盘|MPEG-2 Transport Stream / BDAV|ts,m2ts,mts,m2t,trp|容器|广播、多节目传输、蓝光和摄像机|P1|FFmpeg|可能有多个节目及时间戳跳变；由用户确认保留节目和轨道|https://ffmpeg.org/ffmpeg-formats.html#mpegts
+vid-mpegps|视频|广播与光盘|MPEG Program Stream|mpg,mpeg,mpe,ps|容器|VCD/DVD 及旧设备常见；内部可承载 MPEG-1/2|P2|FFmpeg|后缀与原始视频流和 PostScript 可能混淆；先探测再决定|https://ffmpeg.org/ffmpeg-formats.html#MPEG_002d1_002fMPEG_002d2-program-stream-muxers
+vid-vob|视频|广播与光盘|DVD-Video VOB|vob|容器|基于 MPEG-PS，可能含菜单导航、字幕和多音轨|P2|FFmpeg|单个 VOB 不是完整 DVD 标题；目录/整盘工作流另做|https://ffmpeg.org/ffmpeg-formats.html#dvdvideo
+vid-evo|视频|广播与光盘|HD DVD Enhanced VOB|evo|容器|旧高清光盘视频对象|P3|FFmpeg（按样片核验）|不承诺标题、菜单或多文件结构保留|https://www.loc.gov/preservation/digital/formats/fdd/video_fdd.shtml
+vid-mxf|视频|专业制作|MXF|mxf|容器|广播和制作交换；可见 OP1a、OP-Atom 等|P2|FFmpeg / 专业制作工具|不同 Operational Pattern、音轨映射和时间码不可一概而论|https://ffmpeg.org/ffmpeg-formats.html#mxf_002c-mxf_005fd10_002c-mxf_005fopatom
+vid-gxf|视频|专业制作|GXF|gxf|容器|广播系统用媒体交换格式|P3|FFmpeg|需要真实广播素材测试时码与音轨顺序|https://ffmpeg.org/ffmpeg-formats.html#gxf
+vid-dv-raw|视频|专业制作|DV-DIF 文件|dv,dif|媒体文件封装|DV 视频与音频在 DIF 块中组织|P2|FFmpeg|与 AVI/MOV 中的 DV 编码区分；处理隔行和音频同步|https://ffmpeg.org/ffmpeg-formats.html#dv
+vid-asf|视频|传统容器|ASF / WMV 文件|asf,wmv|容器|ASF 常封装 WMV/VC-1 和 WMA|P2|FFmpeg|WMV 同时用于称呼编码家族；这里指文件|https://ffmpeg.org/ffmpeg-formats.html#asf-1
+vid-flv|视频|传统容器|Flash Video |flv|容器|早期网络视频；可见 Sorenson、VP6、H.264 等|P2|FFmpeg|FLV 文件不等于 SWF 工程与交互内容|https://ffmpeg.org/ffmpeg-formats.html#flv_002c-live_005fflv_002c-kux
+vid-f4v|视频|传统容器|Flash MP4 变体（F4V）|f4v|容器|基于 ISO BMFF，与传统 FLV 不同|P3|FFmpeg|不能用 FLV 与 F4V 后缀互换代替转换|https://ffmpeg.org/ffmpeg-formats.html#mov_002fmp4_002f3gp
+vid-real|视频|传统容器|RealMedia / RMVB|rm,rmvb|容器|旧式网络视频，常见 RealVideo 和 RealAudio|P2|FFmpeg|RMVB 是常见命名变体，不是另一套通用视频编码|https://www.loc.gov/preservation/digital/formats/fdd/video_fdd.shtml
+vid-3gp|视频|设备与网页|3GP / 3G2|3gp,3g2,3gpp,3gpp2|容器|移动设备使用的 ISO BMFF 派生|P2|FFmpeg|H.263、AMR 等旧码流只按实际探测走|https://ffmpeg.org/ffmpeg-formats.html#mov_002fmp4_002f3gp
+vid-ogv|视频|设备与网页|Ogg 视频（OGV）|ogv|容器|Ogg 文件中常装 Theora 视频|P2|FFmpeg|与 .ogg 共享容器体系；不能用后缀判断是否含视频|https://www.iana.org/assignments/media-types/video/ogg
+vid-m4v|视频|设备与网页|M4V（MP4 家族命名）|m4v|容器惯例|Apple 场景常见，也可能与 MPEG-4 Visual 裸流撞后缀|P2|FFmpeg|不能仅按名称判断容器；受保护内容不纳入|https://ffmpeg.org/ffmpeg-formats.html
+vid-nut|视频|内部与特殊|NUT|nut|容器|低开销、多轨；开发/内部工作流|P3|FFmpeg|不宜默认给普通播放器使用|https://ffmpeg.org/ffmpeg-formats.html#nut
+vid-ivf|视频|内部与特殊|IVF（DKIF）|ivf|容器|VP8、VP9 或 AV1 测试/传输文件|P3|FFmpeg|不是通用音视频容器；常没有音轨|https://ffmpeg.org/ffmpeg-formats.html#ivf
+vid-y4m|视频|内部与特殊|YUV4MPEG2|y4m|帧序列封装|用于滤镜或编码器测试的未压缩 YUV 帧|P3|FFmpeg|文件较大，通常不含音轨|https://ffmpeg.org/ffmpeg-formats.html
+vid-rawvideo|视频|裸流|Raw RGB / YUV Video|rgb,yuv|裸帧|未压缩，可无头|P3|FFmpeg|必须明确宽高、帧率、像素格式等，不能猜测|https://ffmpeg.org/ffmpeg-formats.html#rawvideo
+vid-swf|视频|旧多媒体项目|Shockwave Flash（SWF）|swf|动画与交互容器|可能混合矢量动画、脚本、声音及视频|R|独立离线渲染或仅识别|不可按普通视频打开脚本；可提媒体不等于能重现交互|https://www.loc.gov/preservation/digital/formats/fdd/video_fdd.shtml
+vid-imf|视频|专业制作|IMF（CPL / MXF 资产）|-|多文件项目|用 CPL/AssetMap 描述版本与媒体轨|R|符合 IMF 的制作工具|普通 XML 后缀不足以识别；多资产需独立工作流|https://ffmpeg.org/ffmpeg-formats.html#imf
+vcodec-h264|视频|主流编码|H.264 / AVC|h264,264|视频编码|广泛兼容的帧间编码；通常用有损预设，也有无损编码模式|P0|FFmpeg|本程序常用 MP4/MKV/MOV 转码预设；表列后缀只用于裸码流|https://ffmpeg.org/ffmpeg-codecs.html#libx264_002c-libx264rgb
+vcodec-hevc|视频|主流编码|H.265 / HEVC|hevc,h265,265|视频编码|常用于 4K、HDR；支持不同 profile 与位深|P0|FFmpeg / libx265|软件编码；HDR 保留和播放器兼容性不作保证|https://ffmpeg.org/ffmpeg-codecs.html#libx265
+vcodec-vvc|视频|新一代编码|H.266 / VVC|vvc,h266,266|视频编码|较新国际标准，适用于较高压缩需求|P3|FFmpeg（构建相关）|编码和硬件播放取决于构建、系统和设备|https://ffmpeg.org/ffmpeg-codecs.html#libvvenc
+vcodec-vp8|视频|主流编码|VP8|-|视频编码|常见于旧 WebM|P2|FFmpeg / libvpx|不是 WebM 文件格式；当前作为部分目标的复制候选|https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers#webm
+vcodec-vp9|视频|主流编码|VP9|-|视频编码|网页视频常见；可有多 profile 和色深|P0|FFmpeg / libvpx-vp9|WebM 默认视频转码预设；透明与 HDR 需要单独验收|https://ffmpeg.org/ffmpeg-codecs.html#libvpx
+vcodec-av1|视频|主流编码|AV1|obu|视频编码|高压缩效率，常装于 MP4、MKV、WebM|P0|FFmpeg / libaom-av1|使用软件编码器；不会自动改用其他编码器|https://ffmpeg.org/ffmpeg-codecs.html#libaom_002dav1
+vcodec-mpeg1|视频|旧式编码|MPEG-1 Video|m1v|视频编码|VCD 和早期数字视频|P2|FFmpeg|不是 MP4，也不等同于整个 .mpg 文件|https://www.matroska.org/technical/codec_specs.html
+vcodec-mpeg2|视频|旧式编码|MPEG-2 Video（H.262）|m2v|视频编码|常见于传统电视广播和 DVD|P2|FFmpeg|保留或显式处理隔行与色彩范围|https://ffmpeg.org/ffmpeg-codecs.html#mpeg2
+vcodec-mpeg4-asp|视频|旧式编码|MPEG-4 Part 2（含典型 DivX/Xvid ASP）|-|视频编码|曾广泛装在 AVI 中|P2|FFmpeg|须区分 MPEG-4 Part 10（AVC）；不是所有历史 DivX 都是 ASP|https://www.matroska.org/technical/codec_specs.html
+vcodec-h261|视频|旧式编码|H.261|h261|视频编码|早期低分辨率视频会议|P3|FFmpeg|保留导入旧资产价值，通常不需要新增输出|https://www.loc.gov/preservation/digital/formats/fdd/video_fdd.shtml
+vcodec-h263|视频|旧式编码|H.263|h263|视频编码|早期会议及 3GP 移动视频|P3|FFmpeg|按旧文件样例验证带头与裸流差异|https://ffmpeg.org/ffmpeg-formats.html
+vcodec-vc1|视频|旧式编码|VC-1|vc1|视频编码|与 WMV9 有关；可见于 ASF 和蓝光|P2|FFmpeg|VC-1 不是 ASF 容器；播放支持依赖设备|https://www.matroska.org/technical/codec_specs.html
+vcodec-wmv|视频|旧式编码|WMV1 / WMV2 / WMV3|-|视频编码家族|微软视频编码，常见于 ASF|P2|FFmpeg|需要具体探测版本；不要按扩展名建立默认复制映射|https://www.loc.gov/preservation/digital/formats/fdd/video_fdd.shtml
+vcodec-realvideo|视频|旧式编码|RealVideo（RV10/20/30/40）|-|视频编码家族|RealMedia 等旧存档|P3|FFmpeg|常见需求是读旧文件后转现代编码|https://www.matroska.org/technical/codec_specs.html
+vcodec-theora|视频|旧式编码|Theora|-|视频编码|开放的传统网页视频编码|P2|FFmpeg|常驻 Ogg 或 MKV；不属于标准 WebM 编码组合|https://www.matroska.org/technical/codec_specs.html
+vcodec-vp6|视频|旧式编码|On2 VP6|-|视频编码|Flash 时代常用|P3|FFmpeg|旧版透明通道或方向标记需样片验收|https://www.loc.gov/preservation/digital/formats/fdd/video_fdd.shtml
+vcodec-prores|视频|剪辑与母版|Apple ProRes 422 / 4444|-|视频编码家族|剪辑中间编码；某些 4444 变体可保留 Alpha|P2|FFmpeg|当前 MOV 有复制规划；ProRes RAW 不按普通 ProRes 处理|https://ffmpeg.org/ffmpeg-codecs.html#ProRes
+vcodec-dnx|视频|剪辑与母版|Avid DNxHD / DNxHR|dnxhd,dnxhr|视频编码家族|剪辑中间编码，常见于 MXF 或 MOV|P2|FFmpeg|HD 和 HR 的分辨率、色深及封装约束不同|https://ffmpeg.org/ffmpeg-formats.html
+vcodec-dv|视频|剪辑与母版|DV / DVCPRO|-|视频编码家族|帧内编码，源自磁带与数字摄像机|P2|FFmpeg|不要和 .dv DIF 文件混为一谈|https://ffmpeg.org/ffmpeg-formats.html#dv
+vcodec-mjpeg|视频|剪辑与母版|Motion JPEG（MJPEG）|mjpeg,mjpg|视频编码|逐帧 JPEG，常见于旧摄像机和采集设备|P2|FFmpeg|同编码也可能用作封面；需区分主视频和附图|https://www.matroska.org/technical/codec_specs.html
+vcodec-j2k|视频|剪辑与母版|JPEG 2000 帧编码（视频）|-|视频编码|逐帧编码，也用于数字影院|P3|FFmpeg / 专业电影工具|JP2 静态图片与 MXF 等容器的序列不是同一种输入|https://www.matroska.org/technical/codec_specs.html
+vcodec-ffv1|视频|无损与保存|FFV1|-|视频编码|帧内无损压缩，档案保存常见|P2|FFmpeg|可原样封装到 MKV；无损需按解码帧核对像素等|https://www.matroska.org/technical/codec_specs.html
+vcodec-huffyuv|视频|无损与保存|HuffYUV / FFVHUFF|-|视频编码家族|历史无损视频压缩|P3|FFmpeg|注意像素格式及后续播放器支持|https://ffmpeg.org/ffmpeg-codecs.html
+vcodec-utvideo|视频|无损与保存|Ut Video|-|视频编码|无损剪辑中间编码|P3|FFmpeg|不同颜色空间和 Alpha 模式需核对|https://ffmpeg.org/ffmpeg-codecs.html
+vcodec-cineform|视频|剪辑与母版|GoPro CineForm（CFHD）|-|视频编码|小波中间编码|P3|FFmpeg（按构建核验）|不能宣传为所有配置都无损；常装于 MOV/AVI|https://ffmpeg.org/ffmpeg-codecs.html
+vcodec-hap|视频|剪辑与母版|Hap / Hap Alpha / Hap Q|-|视频编码家族|面向实时播放的纹理型视频编码|P3|FFmpeg|不同变体 Alpha 和画质不同|https://ffmpeg.org/ffmpeg-codecs.html#Hap
+vcodec-cinepak|视频|旧式编码|Cinepak|-|视频编码|早期 QuickTime 和 AVI 常见|P3|FFmpeg|优先验证输入，不推荐作为现代输出|https://ffmpeg.org/ffmpeg-codecs.html#Cinepak
+vcodec-avs|视频|区域标准|AVS / AVS2 / AVS3|avs,avs2,avs3|视频编码家族|不同代广播视频标准|P3|FFmpeg（构建相关）|三代不是同一解码器；.avs 还可能是 AviSynth 脚本，禁止当裸流盲开|https://ffmpeg.org/ffmpeg-codecs.html
+vcodec-v210|视频|无损与保存|v210|-|未压缩像素组织|10-bit YUV 4:2:2 打包|P3|FFmpeg|不是压缩算法；体积与采集带宽较高|https://ffmpeg.org/ffmpeg-codecs.html#v210
+au-wav|音频|通用容器|WAVE（WAV）|wav,wave|容器|通常是未压缩 PCM，也可以装其他编码|P0|FFmpeg|44.1 kHz/16-bit/双声道才是典型 CD PCM；当前 WAV 转码预设为 16-bit PCM|https://www.loc.gov/preservation/digital/formats/fdd/fdd000001.shtml
+au-wav-large|音频|专业容器|RF64 / BW64|rf64,bw64|容器家族|突破普通 RIFF 体积限制；变体常也使用 .wav|P2|FFmpeg / 专业音频工具|按文件头和区块识别，不能只判后缀；注意 BWF 元数据和 ADM|https://www.loc.gov/preservation/digital/formats/fdd/sound_fdd.shtml
+au-bwf|音频|专业容器|Broadcast WAVE（BWF）|bwf|WAVE 规范变体|广播录音使用的附加元数据；常用 .wav|P2|支持 BWF 的音频工具|保真要验证 bext、时间参考和音频数据，不只听声音|https://www.loc.gov/preservation/digital/formats/fdd/sound_fdd.shtml
+au-wave64|音频|专业容器|Sony Wave64|w64|容器|适合较大的波形文件|P3|FFmpeg|不是 RF64；大文件与块对齐需要样片|https://ffmpeg.org/ffmpeg-formats.html#w64
+au-aiff|音频|通用容器|AIFF / AIFF-C|aiff,aif,aifc|容器|Apple 波形音频；AIFF 常为 PCM，AIFC 可装压缩编码|P1|FFmpeg|常见大端 PCM 不能当作同种小端 WAV 直接换后缀|https://ffmpeg.org/ffmpeg-formats.html#aiff
+au-m4a|音频|通用容器|MPEG-4 音频（M4A）|m4a|容器|常装 AAC 或 ALAC；有损取决于内部编码|P0|FFmpeg|当前可复制 AAC/ALAC；M4A 转码预设编码是 AAC，不是 ALAC|https://ffmpeg.org/ffmpeg-formats.html#mov_002fmp4_002f3gp
+au-m4r|音频|用途变体|Apple 铃声（M4R）|m4r|MP4 音频命名约定|通常为 AAC，面向 iPhone 铃声|P2|FFmpeg（另做预设）|名称不等于编码；上机校验长度、格式与系统导入|https://www.loc.gov/preservation/digital/formats/fdd/sound_fdd.shtml
+au-m4b|音频|用途变体|MPEG-4 有声书|m4b|MP4 音频命名约定|常含书签或章节|P2|FFmpeg（未加密输入）|当前逐轨提取不保留源章节；如需章节应单列有声书预设|https://ffmpeg.org/ffmpeg-formats.html#mov_002fmp4_002f3gp
+au-m4p|音频|用途变体|MPEG-4 保护音频惯例|m4p|MP4 音频命名约定|常用于受保护的数字音乐文件|R|仅识别受保护状态|准入列表含后缀不等于可解密；不绕过保护|https://www.loc.gov/preservation/digital/formats/fdd/sound_fdd.shtml
+au-ogg|音频|通用容器|Ogg 音频|ogg,oga|容器|可装 Vorbis、Opus 或 FLAC 等|P0|FFmpeg|当前 .ogg 原样输出只接受 Vorbis/Opus；OGA 不是当前输出扩展名|https://ffmpeg.org/ffmpeg-formats.html#ogg
+au-mka|音频|通用容器|Matroska 音频（MKA）|mka|容器|可装多种有损或无损编码|P0|FFmpeg|是音频容器，不是无损编码；本程序逐轨提取一轨一文件|https://www.matroska.org/technical/codec_specs.html
+au-caf|音频|专业容器|Apple Core Audio Format|caf|容器|可携带 PCM、ALAC 等|P2|FFmpeg|不能仅凭 CAF 判断压缩方式或是否无损|https://ffmpeg.org/ffmpeg-formats.html#caf
+au-au|音频|传统容器|Sun/NeXT AU|au,snd|容器|可存 µ-law 或 PCM 等|P2|FFmpeg|.snd 同名格式较多；AU 并不保证无损|https://ffmpeg.org/ffmpeg-formats.html#au
+au-pcm|音频|未压缩采样|线性 PCM（整数 / 浮点）|pcm,raw|采样编码|按采样值记录音频，不做有损压缩|P1|FFmpeg|固定采样率、位深、声道、端序后才能解释裸数据；部分 PCM 已能原样输出 WAV|https://www.matroska.org/technical/codec_specs.html
+au-adpcm|音频|低码率编码|ADPCM（IMA / MS 等）|-|音频编码家族|带量化的差分编码，常见于 WAV、游戏|P2|FFmpeg|WAV 中的 ADPCM 不是未压缩 PCM 或无损|https://ffmpeg.org/ffmpeg-codecs.html
+au-flac|音频|无损压缩|FLAC|flac|音频编码及原生文件格式|无损压缩 PCM|P0|FFmpeg|压缩比与素材有关；从 MP3 转 FLAC 不会恢复已失信息|https://www.rfc-editor.org/rfc/rfc9639.html
+au-alac|音频|无损压缩|Apple Lossless（ALAC）|-|音频编码|Apple 生态的无损压缩，常装在 M4A|P1|FFmpeg|当前只提供 ALAC 原样提取到 M4A 等兼容容器，不提供 ALAC 重新编码预设|https://www.matroska.org/technical/codec_specs.html
+au-ape|音频|无损压缩|Monkey’s Audio|ape|音频编码及文件格式|无损压缩；编码模式影响耗时|P2|FFmpeg 解码 / 上游工具|不能把可读 APE 理解成当前可以输出 APE|https://www.monkeysaudio.com/
+au-wavpack|音频|无损或混合|WavPack|wv,wvc|音频编码及文件格式|无损、纯有损或混合纠错模式|P2|WavPack 工具 / FFmpeg（核验）|混合模式的 .wv 单独可能有损，须核对 .wvc 纠错文件或嵌入的补偿数据|https://www.matroska.org/technical/codec_specs.html#wavpack
+au-tta|音频|无损压缩|True Audio（TTA）|tta|音频编码及文件格式|无损音频|P2|FFmpeg|当前无 TTA 输出；不应按后缀混同于 TAK|https://www.matroska.org/technical/codec_specs.html
+au-tak|音频|无损压缩|TAK|tak|音频编码及文件格式|无损音频|P3|FFmpeg 解码 / 专用工具|先验收输入，写出依赖专门工具|https://ffmpeg.org/doxygen/trunk/tak_8h.html
+au-shorten|音频|无损压缩|Shorten|shn|音频编码及文件格式|早期无损压缩|P3|FFmpeg 解码（按构建核验）|建议作旧档案导入，输出优先 FLAC|https://www.loc.gov/preservation/digital/formats/fdd/sound_fdd.shtml
+au-truehd|音频|影视无损|Dolby TrueHD|thd,truehd|音频编码|无损多声道；部分内容含 Atmos 元数据|P2|FFmpeg|转普通 PCM 不等于保留对象音频；先做码流复制方案并验证|https://www.matroska.org/technical/codec_specs.html
+au-mlp|音频|影视无损|Meridian Lossless Packing（MLP）|mlp|音频编码|DVD-Audio 中可见的无损多声道编码|P3|FFmpeg|不能从物理介质/文件组合推断是否可按单文件导入|https://www.matroska.org/technical/codec_specs.html
+au-dsf|音频|DSD 高解析|DSF|dsf|容器|用于 DSD 单比特高采样音频，可带标签|P2|FFmpeg 或 DSD 工具|DSD 转 PCM/FLAC 不是原样提取，需明确滤波、采样率|https://helpguide.sony.net/ha/hrar/v1/en/contents/TP0001112184.html
+au-dff|音频|DSD 高解析|DSDIFF（DFF）|dff|容器|存 DSD，可见 DST 压缩变体|P3|DSD 工具 / FFmpeg（核验）|读取 DST 和写出 DFF 分别验证，不按 DSF 处理|https://www.loc.gov/preservation/digital/formats/fdd/sound_fdd.shtml
+au-mp3|音频|主流有损|MP3（MPEG Audio Layer III）|mp3|音频编码及文件格式|常用有损压缩|P0|FFmpeg / libmp3lame|已有同编码复制和明确转码两条路径；能否无损提取取决于原编码|https://ffmpeg.org/ffmpeg-formats.html#mp3
+au-mp2|音频|主流有损|MP2（MPEG Audio Layer II）|mp2,mpa|音频编码及文件格式|传统广播和旧视频中常见|P2|FFmpeg|现有计划允许部分 MKV/MKA 内复制，不提供 .mp2 输出|https://www.matroska.org/technical/codec_specs.html
+au-aac|音频|主流有损|AAC（含 LC / HE 配置）|aac,adts|音频编码 / 可见 ADTS 文件|常见于 MP4/M4A；其他传输封装另识别|P1|FFmpeg|能原样到 M4A，不等于支持全部 AAC profile 或 LATM|https://ffmpeg.org/ffmpeg-formats.html#aac
+au-vorbis|音频|主流有损|Vorbis|-|音频编码|常装 Ogg，也可在 WebM 和 MKV 中出现|P1|FFmpeg / libvorbis|Ogg 是容器；当前 Ogg 输出只复制已兼容音轨|https://www.matroska.org/technical/codec_specs.html
+au-opus|音频|主流有损|Opus / Ogg Opus|opus|音频编码及常见独立封装|适用于音乐和低延迟语音|P0|FFmpeg / libopus|当前可原样提取 .opus；WebM 可显式重编码为 Opus|https://www.rfc-editor.org/info/rfc7845/
+au-musepack|音频|主流以外的有损|Musepack（MPC）|mpc,mp+,mpp|音频编码及文件格式|有损，不属于 APE/FLAC 一类|P3|FFmpeg 解码 / Musepack 工具|.mpp 也常指 Microsoft Project 项目，须检查文件内容|https://www.musepack.net/
+au-wma|音频|Windows 编码家族|Windows Media Audio（WMA）|wma|编码家族及 ASF 文件惯例|WMA Standard、Pro、Voice 多为有损；另有 Lossless|P2|FFmpeg（按编码核验）|WMA Lossless 不能被标成有损；后缀相同需读取内部版本|https://learn.microsoft.com/en-us/windows/win32/medfound/about-the-windows-media-codecs
+au-ac3|音频|影视有损|Dolby Digital（AC-3）|ac3|音频编码及文件格式|多声道有损|P0|FFmpeg|现有目标为原样提取，不是独立 AC-3 转码预设|https://ffmpeg.org/ffmpeg-codecs.html#ac3-and-ac3_005ffixed
+au-eac3|音频|影视有损|Dolby Digital Plus（E-AC-3）|eac3,ec3|音频编码及文件格式|有损，可有扩展元数据|P0|FFmpeg|当前写出 .eac3；别名及对象音频保持需样片验证|https://www.matroska.org/technical/codec_specs.html
+au-dts|音频|影视编码家族|DTS / DTS-HD|dts,dtshd|音频编码家族及文件格式|DTS Core 和 HD High Resolution 有损；HD Master Audio 有无损扩展|P0|FFmpeg|当前按 dts 编码名规划复制；DTS-HD 各 profile 的扩展保留要逐样验证|https://www.matroska.org/technical/codec_specs.html
+au-amr|音频|语音编码|AMR-NB / AMR-WB|amr,awb|编码家族及独立文件|窄带/宽带语音有损|P2|FFmpeg（构建相关）|主要适合作旧手机录音输入；不承诺窄带音频能恢复高频|https://ffmpeg.org/ffmpeg-formats.html#amr
+au-speex|音频|语音编码|Speex|spx|编码及 Ogg 文件惯例|开源语音有损编码，常见旧录音|P3|FFmpeg / libspeex|需区分 Ogg 与其中的语音编码|https://ffmpeg.org/ffmpeg-codecs.html#libspeex
+au-gsm|音频|语音编码|GSM 06.10|gsm|音频编码及裸流|早期电话全速率语音|P3|FFmpeg / libgsm|GSM 裸流与 WAV 中 GSM 变体不是一回事|https://ffmpeg.org/ffmpeg-codecs.html#libgsm
+au-g711|音频|语音编码|G.711 A-law / µ-law|alaw,ulaw|非线性 PCM 编码|传统电话波形压扩|P3|FFmpeg|不是线性 PCM；裸流需要明确采样信息|https://ffmpeg.org/ffmpeg-formats.html#Raw-PCM-muxers
+au-lc3|音频|语音与低延迟|LC3|lc3|音频编码|低码率/低延迟，蓝牙 LE Audio 常见|P3|FFmpeg / liblc3（构建相关）|设备传输负载不一定是可直接打开的文件|https://ffmpeg.org/ffmpeg-codecs.html#liblc3
+au-realaudio|音频|传统编码与容器|RealAudio|ra,ram|编码家族及文件/清单|既包括多种编码，也有 .ram 纯地址引用的用法|P3|FFmpeg（本地音频样片）|桌面只允许部分后缀；.ram 不当作波形文件跟随链接|https://www.matroska.org/technical/codec_specs.html
+au-atrac|音频|传统编码|ATRAC / Sony OpenMG|oma,aa3,at3|音频编码家族及装载惯例|MiniDisc 等旧资产；存在不同压缩变体|P3|FFmpeg（未保护样片）|加密或专有变体不保证支持|https://www.matroska.org/technical/codec_specs.html
+au-mmf|音频|旧铃声|SMAF（MMF）|mmf|旧式多媒体铃声容器|可含声音及序列数据，变体较多|P3|FFmpeg（部分波形）/ 专门合成|不能认为所有 MMF 都能直接解码成波形|https://ffmpeg.org/ffmpeg-formats.html#mmf
+au-midi|音频|乐谱与合成|Standard MIDI File（SMF）|mid,midi|乐器事件序列|不是波形，没有原始“音质”可复制|P2|FluidSynth 等合成器|只能依赖音色库渲染为音频，不是字幕或换封装|https://www.loc.gov/preservation/digital/formats/fdd/sound_fdd.shtml
+au-tracker|音频|乐谱与合成|Tracker Module（MOD/XM/S3M/IT）|mod,xm,s3m,it|采样与事件序列|由音序和内置采样组合成音频|P3|libopenmpt|.mod 也可能是摄像机视频等；渲染不是逐轨原样提取|https://ffmpeg.org/ffmpeg-formats.html#libopenmpt
+au-iamf|音频|沉浸式|IAMF|iamf|带呈现描述的媒体比特流|含多元素混音呈现，可承载多种音频编码|P3|FFmpeg（构建与样例核验）|导出单轨文件不等于保留声音场景及混音元数据|https://ffmpeg.org/ffmpeg-formats.html#iamf
+sub-srt|字幕与歌词|纯文本字幕|SubRip（SRT）|srt|时间轴文本|常见外置字幕；样式表达有限|P1|FFmpeg / 字幕解析器|当前仅可在指定容器内复制相容轨道；未做独立导入/输出|https://www.loc.gov/preservation/digital/formats/fdd/fdd000569.shtml
+sub-ass|字幕与歌词|样式字幕|ASS / SSA|ass,ssa|时间轴文本与样式脚本|字体、位置、动画及卡拉 OK 特效|P1|FFmpeg / libass|转 SRT 会丢失样式；ASS 不能原样复制进当前 MP4 计划|https://www.matroska.org/technical/codec_specs.html
+sub-vtt|字幕与歌词|网页字幕|WebVTT|vtt|时间轴文本|网页字幕/说明/章节，可带 cue 位置与样式|P1|FFmpeg / 字幕解析器|WebM 容器轨规则和独立 VTT 转换是两项能力|https://www.w3.org/TR/webvtt1/
+sub-ttml|字幕与歌词|广播与网页字幕|TTML / DFXP / IMSC 体系|ttml,dfxp,imsc|XML 定时文本|广播与网页交付，可有文本和图像 profile|P2|专门 TTML/IMSC 解析器|保留定位、地区、帧率和 profile；.xml 本身不说明格式|https://www.loc.gov/preservation/digital/formats/fdd/accessibility_fdd.shtml
+sub-movtext|字幕与歌词|容器内字幕轨|MOV text / Timed Text（tx3g）|-|内嵌轨道编码|MP4/MOV 中常见的定时文字轨|P1|FFmpeg|当前用于兼容容器轨复制；不是独立文本输出选项|https://ffmpeg.org/ffmpeg-codecs.html
+sub-pgs|字幕与歌词|图形字幕|Blu-ray PGS|sup|位图字幕轨|由图像和时间组成|P2|FFmpeg / 图形字幕工具|转 SRT 需要 OCR，需人工检查|https://www.matroska.org/technical/codec_specs.html
+sub-vobsub|字幕与歌词|图形字幕|VobSub|idx,sub|两文件字幕|IDX 索引与 SUB 位图数据配对|P2|FFmpeg / 图形字幕工具|.sub 还可能是 MicroDVD 文本，识别时检查配对文件和内容|https://www.matroska.org/technical/codec_specs.html
+sub-dvb|字幕与歌词|广播图形字幕|DVB Subtitle|-|内嵌位图轨|MPEG-TS 等广播容器内可见|P3|FFmpeg|转文字须 OCR；当前 MKV 有条件复制此类轨|https://www.matroska.org/technical/codec_specs.html
+sub-cea|字幕与歌词|广播字幕|CEA-608/708（Closed Captions）|-|字幕编码|可嵌在视频或广播数据中|P3|FFmpeg / CCExtractor（核验）|转换需告知服务编号、显示属性及元数据损失|https://ffmpeg.org/ffmpeg-formats.html#mcc
+sub-scc|字幕与歌词|广播字幕|Scenarist Closed Caption|scc|字幕文件|主要保存 CEA-608 数据|P3|FFmpeg / 字幕工具|从其他字幕导入不能期望保留 CEA-708 扩展|https://ffmpeg.org/ffmpeg-formats.html#mcc
+sub-mcc|字幕与歌词|广播字幕|MacCaption Closed Caption|mcc|字幕文件|可含 CEA-608/708 等 VANC 数据|P3|FFmpeg / 字幕工具|把 MCC 转 SCC 会丢失 708 扩展和其他数据|https://ffmpeg.org/ffmpeg-formats.html#mcc
+sub-microdvd|字幕与歌词|旧式文本字幕|MicroDVD|sub|时间轴文本|以帧号表达时间|P3|FFmpeg / 字幕工具|换到时间戳字幕前须明确原帧率；与 VobSub 同名|https://ffmpeg.org/ffmpeg-formats.html#microdvd
+sub-lrc|字幕与歌词|歌词|LRC|lrc|时间轴文本|音乐歌词时间戳，可有增强语法|P2|字幕/歌词解析器|逐字时间戳和多行歌词可能在互转中丢失|https://ffmpeg.org/ffmpeg-formats.html#lrc
+stream-hls|流媒体与清单|分片播放|HTTP Live Streaming（HLS）|m3u8|协议与清单|可引用 TS、fMP4、打包音频、WebVTT 等分段|R|独立流媒体工作流|当前本地应用不支持清单导入；不是单个视频文件，不盲目跟随引用|https://www.rfc-editor.org/rfc/rfc8216.html
+stream-dash|流媒体与清单|分片播放|MPEG-DASH|mpd|协议与清单|MPD 描述不同码率及分片，常用 fMP4|R|独立流媒体工作流|清单不应当作直接可转换的视频；先明确分片来源与权限|https://ffmpeg.org/ffmpeg-formats.html#dash-1
+stream-fmp4|流媒体与清单|分片格式|Fragmented MP4（fMP4）/ CMAF 片段|m4s,cmfv,cmfa|媒体片段|常见于 HLS/DASH 等分片交付；不等同于普通 MP4|R|独立分片处理|孤立分片可能需要对应初始化段才能解码；CMAF 有额外约束|https://www.rfc-editor.org/rfc/rfc8216.html#section-3.3
+stream-cue|流媒体与清单|本地伴随文件|CUE Sheet|cue|本地索引文本|描述镜像/音频的轨道与索引点|P3|CUE 解析器|清单本身没有音频；来源文件须明确选入并核对时间轴|https://www.rfc-editor.org/rfc/rfc9639.html
+stream-playlist|流媒体与清单|播放列表|M3U / PLS|m3u,pls|资源引用文本|描述本地或远程播放列表|R|仅识别或独立清单工具|不自动打开其他文件和网络 URL；M3U8 也可只是普通 UTF-8 播放列表|https://www.loc.gov/preservation/digital/formats/fdd/sound_fdd.shtml

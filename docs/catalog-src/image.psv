@@ -1,0 +1,75 @@
+img-jpeg|图片|位图|JPEG／JFIF|jpg,jpeg,jfif,pjpeg,pjp|静态位图|常见照片使用有损 JPEG；JFIF 是常见的 JPEG 交换封装|P1|libvips＋libjpeg-turbo|重新压缩不会恢复细节；导出时明确透明背景、ICC、方向与元数据策略|https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types
+img-png|图片|位图|PNG|png|静态位图|无损压缩，可含透明通道、颜色配置与高位深|P1|libvips＋libpng；Pillow|按内容识别同后缀 APNG；转 JPEG 须先确定透明区域如何铺底|https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#png
+img-bmp|图片|位图|BMP／DIB|bmp,dib|静态位图|Windows 传统位图；DIB 与 BMP 文件头不同，存在游程编码变体|P1|Pillow|不同版本的透明通道与压缩支持不一，首批仅处理已验证变体|https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#bmp
+img-webp|图片|位图|WebP|webp|静态或动画位图|同一格式支持静态与动画、有损和无损编码，也可带透明通道|P1|libwebp＋Pillow|首批优先静态；动画须明确保留所有帧、时长与循环，不默默取首帧|https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types
+img-heif|图片|位图|HEIC／HEIF|heic,heif,hif,heics,heifs|静态、多图或序列容器|HEIF 是容器；HEIC 常承载 HEVC 图像，还可含预览、透明或深度辅助项|P1|libheif＋支持相应编码的解码器|首批建议仅导入已验证的主图；编码、序列和辅助项另验，核查 HEVC 分发许可|https://www.loc.gov/preservation/digital/formats/fdd/fdd000526.shtml
+img-avif|图片|位图|AVIF|avif|静态或动画位图|HEIF 系列中的 AV1 图像格式，可含透明、高位深、HDR 与序列|P2|libavif 或带 AV1 解码器的 libheif|透明、高位深、HDR 与动画读写需分别验收；不能假定运行环境完整支持|https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types
+img-tga|图片|位图|TGA／Targa|tga,icb,vda,vst|静态位图|常见于旧工作流和贴图，可为原始像素或游程编码，也可含透明数据|P2|Pillow 或 ImageMagick|核验扫描方向、调色板与透明位定义；保留源文件|https://www.loc.gov/preservation/digital/formats/fdd/still_fdd.shtml
+img-tiff|图片|HDR／印刷|TIFF|tif,tiff|单页或多页位图|标签容器可含多页、分片、ICC 与多种像素类型和压缩方式|P2|libvips＋LibTIFF|显式选择页范围、色彩转换与位深；额外识别 BigTIFF 和专业标签变体|https://www.libvips.org/API/current/ctor.Image.new_from_file.html
+img-bigtiff|图片|HDR／印刷|BigTIFF|btf,tf8|大尺寸多页位图|用 64 位偏移扩大可寻址空间，也常沿用 .tif 或 .tiff|P3|libvips＋LibTIFF|依文件头识别，不按后缀判断；限定像素数量和临时磁盘用量|https://www.loc.gov/preservation/digital/formats/fdd/fdd000328.shtml
+img-jpeg2000|图片|位图|JPEG 2000／JP2 家族|jp2,j2k,j2c,jpx,jpf,jpm,jph|图像容器或裸码流|JP2 是常见封装，J2K 是裸码流；家族另有扩展容器及高吞吐变体|P2|OpenJPEG；JPH 另评估 OpenJPH|常见 JP2 与 J2K 优先；JPX、JPM、JPH 和不同压缩路径不自动视作同等支持|https://www.loc.gov/preservation/digital/formats/fdd/still_fdd.shtml
+img-jxl|图片|位图|JPEG XL|jxl|静态或动画位图|支持有损与无损编码、宽色域、高动态范围、透明与动画|P2|libjxl 或带该支持的 libvips|有条件的 JPEG 可逆重封装不是任意 JPEG 转 JXL 预设的保证；功能从实际构建探测|https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types
+img-jxr|图片|位图|JPEG XR／HD Photo|jxr,wdp,hdp|静态位图|源自 Windows Media Photo，可含高动态范围和 ICC 信息|P3|Windows WIC 或 jxrlib|核对系统编解码器、像素模式和历史变体；优先只读取|https://www.loc.gov/preservation/digital/formats/fdd/fdd000244.shtml
+img-jpegls|图片|位图|JPEG-LS|jls|图像编码数据|与常见 JPEG 不同的无损及近无损编码|P3|CharLS|近无损有允许误差，不能标记为逐像素无损；医学封装另走专业管线|https://www.loc.gov/preservation/digital/formats/fdd/still_fdd.shtml
+img-qoi|图片|位图|QOI|qoi|静态位图|简单的无损 RGB／RGBA 编码，适合快速读写|P2|QOI 参考库或 libvips|没有通用 EXIF／ICC 承载方案；不要宣称转入后仍保留所有属性|https://qoiformat.org/
+img-pnm|图片|位图|Netpbm PNM 家族|pnm,pbm,pgm,ppm|静态位图家族|PNM 是二值 PBM、灰度 PGM、彩色 PPM 的统称，包含文本及二进制变体|P2|Netpbm 或 Pillow|按魔数区分具体类型；没有内置的通用透明通道|https://netpbm.sourceforge.net/doc/index.html
+img-pam|图片|位图|Netpbm PAM|pam|静态位图或栅格数据|以任意通道组合表示数据，有标准的灰度、RGB 和透明组合|P3|Netpbm|通道数量不能单独决定数据含义；自定义通道不自动转为普通图片|https://netpbm.sourceforge.net/doc/pam.html
+img-pcx|图片|位图|PCX|pcx|静态位图|旧 Paintbrush 图像格式，有单色、索引色与 RGB 变体|P3|Pillow 或 ImageMagick|先做只读导入，历史头部与调色板变体分样验证|https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#pcx
+img-dcx|图片|位图|DCX|dcx|多页位图封装|收录多幅 PCX 页面，常见于旧传真和扫描流程|P3|Pillow 或 ImageMagick|请明确按页提取，不把页序当作动画帧时间线|https://imagemagick.org/formats/
+img-xbm|图片|图标|XBM|xbm|文本描述的单色位图|X Window 单色位图，常用于历史图标|P3|Pillow 或 ImageMagick|仅解析位图数据，不编译或执行文件中的文本|https://imagemagick.org/formats/
+img-xpm|图片|图标|XPM|xpm|文本描述的索引色位图|X Window 彩色图标位图，可用色名或透明色表示像素|P3|ImageMagick 或 Qt 图像插件|颜色名解析与透明度映射需验证，不执行文本|https://imagemagick.org/formats/
+img-xwd|图片|位图|X Window Dump|xwd|静态位图|X Window 窗口或屏幕转储|P3|Netpbm 或 ImageMagick|按文件内字节序、像素布局和色表解读|https://netpbm.sourceforge.net/doc/index.html
+img-wbmp|图片|位图|WBMP|wbmp|单色位图|旧移动网页用的单色无线位图|P3|ImageMagick|转入需要二值化；不可还原色彩或灰阶|https://imagemagick.org/formats/
+img-sgi|图片|位图|SGI Raster|sgi,rgb,rgba,bw|静态位图|源自 SGI 图形工作站，支持不同通道组合|P3|Pillow 或 ImageMagick|通用 .rgb 后缀也用于裸样本；必须以文件头区分|https://imagemagick.org/formats/
+img-sun-raster|图片|位图|Sun Raster|ras,sun|静态位图|Sun 工作站的历史栅格图像与色表|P3|ImageMagick|需验证深度、字节编码与颜色顺序|https://imagemagick.org/formats/
+img-pict|图片|位图|PICT|pict,pct,pic|混合图形|旧版 Macintosh QuickDraw 图形可混合绘制指令与像素数据|R|原生应用导出或隔离的 ImageMagick 渲染|后缀相互冲突，识别文件头；不承诺等价保留绘制指令|https://imagemagick.org/formats/
+img-mpo|图片|多图|MPO|mpo|多图容器|一个文件包含多幅 JPEG 图像，常用于立体照片|P3|Pillow|多图并非有时长的动画；导出时明确选择单幅或全部|https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#mpo
+img-pcd|图片|位图|Kodak Photo CD|pcd|多分辨率位图|历史 Photo CD 照片图像，包含分辨率层级|R|ImageMagick 只读导入候选|输出分辨率与颜色解释受解码器限制；不默认生成历史介质格式|https://imagemagick.org/formats/
+img-bpg|图片|位图|BPG|bpg|静态或动画位图|基于 HEVC 子集，可含透明、高位深与动画|R|libbpg 只读评估|第三方支持有限；编码器和 HEVC 许可需单独核查，不作通用目标|https://bellard.org/bpg/
+img-ico-cur|图片|图标|Windows ICO／CUR|ico,cur|多尺寸图标或静态光标|同类资源容器可含不同尺寸位图；CUR 还记录光标热点|P2|Pillow 处理 ICO；CUR 另验证专用解码器|导出需选尺寸，CUR 热点不能用普通图像换后缀替代|https://learn.microsoft.com/en-us/windows/win32/menurc/resource-file-formats
+img-icns|图片|图标|Apple ICNS|icns|多尺寸图标|容器可存不同尺寸及显示缩放倍率的图标|P3|Pillow|选用或输出具体尺寸和倍率，避免只取最大图后宣称完整转换|https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#icns
+img-exr|图片|HDR／印刷|OpenEXR|exr|高动态范围或深度位图|可含半精度或单精度浮点、命名通道、多部件与深度采样|P3|OpenEXR 或 OpenImageIO|转普通位图应明确选通道和色调映射；不丢弃深度或多部件而不提示|https://openexr.com/en/latest/TechnicalIntroduction.html
+img-radiance|图片|HDR／印刷|Radiance RGBE|hdr|高动态范围位图|使用共享指数的 RGBE 表示高动态范围样本|P3|libvips 的 Radiance 读取器或 OpenImageIO|读取后不直接裁成 8 位；转普通格式需指定曝光和色调映射|https://www.libvips.org/API/current/ctor.Image.new_from_file.html
+img-pfm|图片|HDR／印刷|PFM|pfm|浮点位图|简单的灰度或 RGB 浮点采样图像|P3|Netpbm 或 ImageMagick|检查比例与字节序；转标准图片须确定浮点值归一化方式|https://netpbm.sourceforge.net/doc/index.html
+img-dpx|图片|HDR／印刷|DPX|dpx|电影制作单帧位图|用于高位深电影帧交换，可带色彩和时间码信息|P3|OpenImageIO 或 ImageMagick|单个文件不等于视频；按样例核验对数传递函数、时间码与帧序列另存|https://imagemagick.org/formats/
+img-cineon|图片|HDR／印刷|Kodak Cineon|cin|电影扫描单帧位图|电影扫描用的历史对数编码图像|P3|OpenImageIO 或 ImageMagick|明确黑白点和显示变换，不能直接按普通 RGB 数值显示|https://imagemagick.org/formats/
+img-dds|图片|纹理|DirectDraw Surface|dds|纹理容器|支持压缩或未压缩纹理、缩小层级、立方体、体积及数组|P3|DirectXTex|普通图像仅对应选定纹理切片，保留所有层级需专门路径|https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dx-graphics-dds
+img-ktx|图片|纹理|KTX／KTX2|ktx,ktx2|GPU 纹理容器|可存纹理数组、立方体和缩小层级；KTX2 可承载 Basis Universal|P3|Khronos KTX-Software|纹理转码与普通位图转换不同；需选择目标 GPU 格式与切片|https://www.khronos.org/ktx/
+img-pvr|图片|纹理|PowerVR PVR|pvr|GPU 纹理容器|包含头部、元数据及纹理数据，像素编码由头部定义|P3|PVRTexTool|优先评估兼容性与许可；不能把全部 PVR 都当成同一种压缩编码|https://docs.imgtec.com/specifications/pvr-file-format-specification/html/topics/pvr-introduction.html
+img-blp|图片|纹理|Blizzard BLP|blp|游戏纹理容器|BLP1、BLP2 用于游戏贴图，编码与解码支持因版本而异|P3|Pillow|只读或输出明确版本；不得将贴图缩小层级当动画|https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#blp
+img-dng|图片|摄影 RAW|Adobe Digital Negative／Apple ProRAW|dng|相机原始数据容器|DNG 规范可保存传感器或线性数据；ProRAW 是 DNG 工作流的一种|P2|LibRaw；必要时 Adobe DNG SDK|建议显影为 TIFF／PNG 或 JPEG，保留原文件；部分 DNG 压缩和辅助数据需单测|https://www.loc.gov/preservation/digital/formats/fdd/still_fdd.shtml
+img-canon-crw|图片|摄影 RAW|Canon CRW|crw|相机原始数据|旧款佳能使用的 RAW 格式，与 CR2、CR3 结构不同|P3|LibRaw|依机型解码与显影，不承诺相机专有设置还原|https://www.loc.gov/preservation/digital/formats/fdd/fdd000241.shtml
+img-canon-cr2|图片|摄影 RAW|Canon CR2|cr2|相机原始数据|常见于佳能数码单反的 RAW|P2|LibRaw|预览与显影必须区分；仅提取预览不会保留 RAW 数据|https://www.loc.gov/preservation/digital/formats/fdd/fdd000241.shtml
+img-canon-cr3|图片|摄影 RAW|Canon CR3|cr3|相机原始数据|较新佳能相机的 RAW，与 CR2 解码路径不同|P2|带 CR3 能力的 LibRaw|逐机型与拍摄模式验证，尤其是压缩或连拍变体|https://libopenraw.freedesktop.org/formats/
+img-nikon-raw|图片|摄影 RAW|Nikon NEF／NRW|nef,nrw|相机原始数据|尼康原始数据家族，部分便携机型使用 NRW|P2|LibRaw|高压缩模式及新机型不能只靠后缀承诺；通过能力表和样本验收|https://libopenraw.freedesktop.org/formats/
+img-sony-raw|图片|摄影 RAW|Sony ARW／SR2／SRF|arw,sr2,srf|相机原始数据|索尼常见 ARW 与一些早期设备的不同 RAW 变体|P2|LibRaw|优先常见 ARW；不同代际压缩、像素位移及嵌入预览单独验证|https://libopenraw.freedesktop.org/formats/
+img-fuji-raf|图片|摄影 RAW|Fujifilm RAF|raf|相机原始数据|富士机型的原始图像，可来自不同类型传感器|P2|LibRaw|去马赛克方案、压缩和 HDR 变体需逐机验证；不保证相机色彩复现|https://www.libraw.org/supported-cameras
+img-olympus-orf|图片|摄影 RAW|Olympus／OM System ORF|orf|相机原始数据|奥林巴斯及部分 OM System 相机的 RAW，有不同打包方式|P2|LibRaw|按机型验证高分辨率合成和位深，不覆盖原始素材|https://www.loc.gov/preservation/digital/formats/fdd/fdd000241.shtml
+img-pentax-pef|图片|摄影 RAW|Pentax PEF|pef|相机原始数据|宾得专有 RAW，区别于同机型也可能提供的 DNG|P2|LibRaw|按机型及压缩方式验证，再显影到通用图像|https://www.loc.gov/preservation/digital/formats/fdd/fdd000241.shtml
+img-panasonic-rw2|图片|摄影 RAW|Panasonic RW2／RAW 与 Leica RWL|rw2,raw,rwl|相机原始数据|以 RW2 为主，旧松下机型使用 RAW，部分徕卡机型使用 RWL|P2|LibRaw|.raw 也可指裸像素；按文件签名判别，不按后缀盲读|https://libopenraw.freedesktop.org/formats/rw2/
+img-hasselblad-raw|图片|摄影 RAW|Hasselblad 3FR／FFF|3fr,fff|相机原始数据|哈苏相机直出或原厂软件生成的 RAW 家族|P3|LibRaw；复杂变体用原厂 Phocus|FFF 的生成软件和曝光模式会影响兼容性；优先验证相机直出|https://helpx.adobe.com/camera-raw/desktop/dng-and-file-formats/camera-raw-plug-supported-cameras.html
+img-phase-one-raw|图片|摄影 RAW|Phase One IIQ／CAP|iiq,cap,capture|后背原始数据|飞思数码后背和相关早期 RAW 格式|P3|LibRaw；必要时 Capture One|.cap 可能是其他类型文件；仅处理已识别的机型和格式|https://www.loc.gov/preservation/digital/formats/fdd/fdd000241.shtml
+img-sigma-x3f|图片|摄影 RAW|Sigma Foveon X3F|x3f|相机原始数据|适用于部分适马 Foveon 相机，与常见 Bayer 流程不同|P3|LibRaw；必要时 Sigma Photo Pro|核验解码是否含可用显影和颜色校准；不保证所有相机模式|https://www.loc.gov/preservation/digital/formats/fdd/fdd000241.shtml
+img-minolta-mrw|图片|摄影 RAW|Minolta MRW|mrw|相机原始数据|旧款美能达数码相机的 RAW 格式|P3|LibRaw|旧机型存在差异；读取与显影分别验收|https://www.loc.gov/preservation/digital/formats/fdd/fdd000241.shtml
+img-kodak-raw|图片|摄影 RAW|Kodak DCR／KDC|dcr,kdc|相机原始数据|柯达相机的历史 RAW 变体|P3|LibRaw|.dcr 可能是非图像文件；按签名及型号筛选，不猜测图像类型|https://www.loc.gov/preservation/digital/formats/fdd/fdd000241.shtml
+img-epson-erf|图片|摄影 RAW|Epson ERF|erf|相机原始数据|爱普生若干相机采用的 RAW|P3|LibRaw 或 libopenraw|优先支持经过样本验证的机型，保留未经显影的源文件|https://libopenraw.freedesktop.org/formats/
+img-gopro-gpr|图片|摄影 RAW|GoPro GPR|gpr|相机原始数据|在 DNG 基础上采用 VC-5 压缩的 GoPro RAW 变体|P3|GoPro GPR SDK|不能当作普通 DNG，无须承诺所有 DNG 解码器均可读取|https://gopro.github.io/gpr/
+img-gif|动图|帧动画|GIF|gif|静态或动画位图|可单帧或多帧，逐帧调色板最多 256 项，可指定透明索引和帧延时|P1|Pillow 或 FFmpeg|真彩源转 GIF 可能量化和抖动；循环与处置方式需保留或提示改动|https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#gif
+img-apng|动图|帧动画|APNG|apng,png|动画位图|采用 PNG 无损图像编码并带帧时序、混合和处置控制|P1|Pillow 或 FFmpeg|用动画控制块区分同后缀 PNG；默认图不一定是动画首帧|https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types
+img-mng|动图|帧动画|MNG|mng|动画图像容器|可组合 PNG 或 JNG 图像，有循环、透明与帧对象控制|R|libmng 或 ImageMagick 只读评估|历史生态有限；先验证复杂循环和处置方式，再决定是否开放导入|https://www.libpng.org/pub/mng/
+img-ani|动图|光标动画|Windows ANI|ani|动画光标资源|使用 RIFF 承载 Windows 动画光标数据|R|Win32 资源识别或专用解析器|只识别或提取预览；不自动安装光标，不保证普通动图能保留热点|https://learn.microsoft.com/en-us/windows/win32/menurc/resource-file-formats
+img-svg|矢量与设计|矢量渲染与描摹|SVG／SVGZ|svg,svgz|矢量或混合图形|XML 图形可含曲线、文字、位图、动画和外部引用，SVGZ 是压缩封装|P2|resvg 或 librsvg；矢量描摹另用 Potrace|优先静态渲染，禁脚本和外部加载；位图描摹只是近似，不等于恢复源矢量|https://www.w3.org/TR/SVG2/
+img-eps|矢量与设计|矢量渲染与描摹|EPS|eps,epsf,epsi|封装 PostScript 图形|用于图稿交换的 PostScript 封装，可含矢量、位图及预览|P3|隔离的 Ghostscript；检查分发许可|只做受控渲染，禁外部资源；输出到位图会失去可编辑路径|https://www.loc.gov/preservation/digital/formats/fdd/still_fdd.shtml
+img-ai|矢量与设计|矢量工程|Adobe Illustrator AI|ai|矢量设计工程|Illustrator 原生编辑格式，可包含路径、画板、字体与链接资源|R|Illustrator 原生受控导出；另评估兼容预览|不承诺原生 AI 写出或保持画板、链接与字体；兼容预览并非工程本体|https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats-in-illustrator.html
+img-cdr|矢量与设计|矢量工程|CorelDRAW CDR|cdr|矢量设计工程|CorelDRAW 编辑文档，含图形对象、版面及嵌入资源|R|libcdr 导入评估或 CorelDRAW 原生导出|不承诺第三方无损还原滤镜和版面，也不建议通用写入 CDR|https://wiki.documentfoundation.org/DLP/Libraries/libcdr
+img-wmf-emf|矢量与设计|矢量渲染与描摹|Windows WMF／EMF|wmf,emf|绘制指令或混合图形|Windows 图元文件系列，可能包含字体、栅格及绘图操作|P3|libwmf 或隔离的 Windows 图形渲染器|按实际解码器分别验证两种格式，预览不保证嵌入对象或文字一致|https://imagemagick.org/formats/
+img-cgm|矢量与设计|矢量渲染与描摹|CGM|cgm|技术插图图元文件|可用文本或二进制表示二维矢量与栅格图形|R|专用 CGM 浏览器或原应用导出|行业扩展和嵌字体需验证；不作为通用工程图互转目标|https://www.loc.gov/preservation/digital/formats/fdd/still_fdd.shtml
+img-psd-psb|矢量与设计|分层工程|Photoshop PSD／PSB|psd,psb|分层位图工程|可含图层、蒙版、通道与编辑数据；PSB 面向超大文档|P2|psd-tools 或 Photoshop 原生导出|优先提取已存在的合成图或受支持图层；智能对象与效果不保证保真|https://www.loc.gov/preservation/digital/formats/fdd/still_fdd.shtml
+img-xcf|矢量与设计|分层工程|GIMP XCF|xcf|分层位图工程|GIMP 原生工程，保存图层、透明度及编辑数据|P3|GIMP 受控批处理|合成层可导出但不可逆；字体、混合模式和插件效果需验证|https://docs.gimp.org/3.0/en/gimp-images-out.html
+img-ora|矢量与设计|分层交换|OpenRaster|ora|分层位图交换包|以 ZIP 包含图层 XML、各层像素数据及合成 PNG|P3|GIMP 或 Krita；合成图用限额解包|只读取受约束的包内容；图层交换不代表能保留专有滤镜或工程设置|https://openraster.org/baseline/file-layout-spec.html
+img-kra|矢量与设计|分层工程|Krita KRA／KRZ|kra,krz|分层绘画工程|KRA 通常包含合成 PNG，KRZ 省略该预览并启用压缩|P3|Krita 原生导出；KRA 合成图用限额解包|取合成图不等于读工程；KRZ 不按有合成图处理|https://docs.krita.org/en/general_concepts/file_formats/file_kra.html
+img-vips|图片|位图|VIPS 原生位图|v,vips|原生工作位图|libvips 自身的工作格式，供图像处理管线读写|R|libvips|更适合处理中间件，不当作通用交换目标；扩展名须结合签名|https://www.libvips.org/API/current/ctor.Image.new_from_file.html
+img-jng|图片|位图|JNG|jng|静态位图|PNG 风格的容器可把 JPEG 图像与透明数据一起存储|R|ImageMagick 只读评估|带有透明度不代表 JPEG 像素部分无损；不作通用输出目标|https://www.libpng.org/pub/mng/
+img-farbfeld|图片|位图|farbfeld|ff|静态位图|16 位 RGBA 像素按固定顺序存储，格式本体非有损压缩|P3|ImageMagick 或 farbfeld 工具|此处 FF 不是 FFmpeg；注意未经压缩的体积和输出位深|https://imagemagick.org/formats/
+img-miff|图片|位图|Magick Image File Format|miff|图像工作文件|ImageMagick 的工作格式，可带多通道和属性|R|ImageMagick|适合处理链路而非终端用户交换；建议限制只读与输入资源|https://imagemagick.org/formats/
+img-raw-pixels|图片|位图|无头裸像素|-|裸像素数据|只有样本字节，不提供统一文件头、位深或通道排列|R|ImageMagick 或 FFmpeg 显式参数读取|不自动猜尺寸、行步幅和通道；与相机 RAW 不同|https://imagemagick.org/formats/

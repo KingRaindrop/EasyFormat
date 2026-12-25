@@ -32,7 +32,7 @@ class SourcePackageTests(unittest.TestCase):
             if name in package.ICONS:
                 dest.write_bytes((ROOT / name).read_bytes())
             elif name == "desktop_ui/release.json":
-                dest.write_text(json.dumps({"version": "1.7.1"}), encoding="utf8")
+                dest.write_text(json.dumps({"version": "1.0.0"}), encoding="utf8")
             else:
                 dest.write_text("public\n", encoding="utf8")
 
@@ -63,7 +63,7 @@ class SourcePackageTests(unittest.TestCase):
         size, digest = package.pack(self.root, self.out)
         self.assertEqual(self.out.stat().st_size, size)
         with zipfile.ZipFile(self.out) as archive:
-            self.assertEqual(archive.namelist(), ["EasyFormat-1.7.1/" + n for n in package.SOURCES])
+            self.assertEqual(archive.namelist(), ["EasyFormat-1.0.0/" + n for n in package.SOURCES])
             for member in archive.infolist():
                 self.assertEqual(member.date_time, (1980, 1, 1, 0, 0, 0))
                 self.assertEqual(member.extra, b"")

@@ -1,9 +1,10 @@
-"""Download or verify the unmodified component source archives for EasyFormat 1.7.1."""
+"""Download or verify the unmodified component source archives for this release."""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import re
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -13,7 +14,11 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
 
-DEST = Path(__file__).resolve().parents[1] / "releases" / "third-party-sources-171"
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = json.loads((ROOT / "desktop_ui/release.json").read_text(encoding="utf-8"))["version"]
+if not re.fullmatch(r"[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}", VERSION):
+    raise ValueError("Invalid EasyFormat release version")
+DEST = ROOT / "releases" / f"third-party-sources-{VERSION}"
 QT = "https://download.qt.io/archive/qt/6.11/6.11.1/submodules/"
 PYSIDE = "https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.11.1-src/"
 MUPDF = "https://mupdf.com/downloads/archive/"
@@ -156,12 +161,12 @@ def main() -> None:
         DEST.mkdir(parents=True, exist_ok=True)
         with ThreadPoolExecutor(max_workers=3) as pool:
             rows = list(pool.map(fetch, ARCHIVES))
-    expected = {"release": "1.7.1", "archives": rows}
+    expected = {"release": VERSION, "archives": rows}
     current = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else None
     if current != expected:
         # Only upgrade the exact original seven-entry manifest. Publish the
         # replacement after every new and prior archive has passed verification.
-        previous = {"release": "1.7.1", "archives": rows[:len(INITIAL_ARCHIVES)]}
+        previous = {"release": VERSION, "archives": rows[:len(INITIAL_ARCHIVES)]}
         if options.verify_only or (manifest.exists() and current != previous):
             raise ValueError("Manifest does not match the verified archives")
         stream = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n",

@@ -1,6 +1,6 @@
-# EasyFormat 1.7.1 发布核对记录
+# EasyFormat v1.0.0 发布核对记录
 
-[v1.7.1 发布页](https://github.com/KingRaindrop/EasyFormat/releases/tag/v1.7.1) 提供 Windows x64 安装版和便携版、项目源码、第三方对应源码以及 SHA-256 校验值。两个版本均使用外置 FFmpeg 和 ffprobe。本次发布的主程序及安装器未签名，摘要校验不能代替发布者签名。
+[v1.0.0 发布页](https://github.com/KingRaindrop/EasyFormat/releases/tag/v1.0.0) 提供 Windows x64 安装包、项目及第三方对应源码和 SHA-256 校验值。主程序和安装包均未签名，摘要校验不能代替发布者签名。音视频转换需要外置 FFmpeg 和 ffprobe。请在「设置 → 常规与引擎」中选择包含这两个工具的目录，或将该目录加入系统 PATH。
 
 ## 行为变化
 
@@ -10,7 +10,15 @@
 - [硬件实测](hardware-171.md)区分真机、资源受限进程和不可用的设备。仍需在可用 Intel QSV、AMD AMF 及实际低配置电脑分别验证。
 - 「设置 → 关于」内可以手动检查稳定版或开启每日自动检查。默认关闭联网。客户端只向 GitHub 的公开接口发出读取请求，不上传媒体、日志或账号信息，不执行远程返回的命令或安装文件。反馈入口仅打开浏览器，提交前须自行移除隐私信息。
 
-## 本机验收
+## v1.0.0 首发验收
+
+- 475 项自动化测试通过。主程序和安装器的 Windows 文件版本均为 1.0.0.0。打包后的中英文资源、队列恢复、图片和文档转换测试通过。
+- 使用独立 AppId 的测试安装器验证了新装、修复、同版覆盖、资源管理器菜单和卸载清理。每次安装均核对 790 个文件的 SHA-256，卸载后用户文件保持不变。
+- 正式安装包未签名，尚未在干净的 Windows 虚拟机中验证正式 AppId 下的交互安装与卸载。开发期测试的范围见下文。
+
+## 开发期本机验收
+
+以下实测沿用开发期内部版本号。1.7.0 和 1.7.1 用于标识当时测试的程序，便携包和含工具版仅用于开发验证。首次公开发布的版本号为 v1.0.0。
 
 - 475 项自动化测试通过。另通过 13 组桌面烟雾测试，覆盖中文、英文、主题、真实 GPU、千项队列、回收站保护和崩溃恢复。便携包逐文件核验含工具版 795 项、外置工具版 791 项，两版均通过程序内图片和文档测试。两份主程序的产品版本均为 1.7.1.0。
 - 使用隔离 AppId 的安装向导与实际 1.7.0、1.7.1 应用二进制验证五种安装链路。新装、同版修复、覆盖升级、两种方向的工具切换、保留旧工具及卸载通过。两条续转链路均复用一段 H.264 和一段 HEVC，每个成品解码 1,890 帧，原 AAC 一致。应用文件已更换，正式安装器的真实 AppId 和卸载专用清理分支仍需虚拟机实测。
@@ -45,7 +53,7 @@ python -B -m tests.soak_video --hours 8 --report releases/soak-local
 
 ## 发布前
 
-1. 阅读[版本、代码签名和升级测试](windows-release-171.md)。在干净 Windows 虚拟机上使用真实历史正式安装包执行交互升级和卸载。独立测试安装包使用不同的 AppId 和隔离注册项，不覆盖正式安装的所有分支。
+1. 阅读[版本、代码签名和升级测试](windows-release-171.md)。在干净 Windows 虚拟机上验证正式安装包的新装、修复与卸载。后续发布时使用已发布的安装包验证交互升级。独立测试安装包使用不同的 AppId 和隔离注册项，不覆盖正式安装的所有分支。
 2. 检查 [AGPL-3.0-only](../LICENSE)、[第三方声明](../THIRD_PARTY.md)和[对应源码](component-sources-171.md)。先复核许可证、构建脚本及依赖源码的完整性。含工具版仅作本地测试，因静态 FFmpeg 的全部链接库及构建源码尚未核齐，不列入公开候选文件。
-3. 在仓库根目录运行 `python -B scripts/pack-source.py --check` 和 `python -B scripts/pack-source.py --output releases/EasyFormat-1.7.1-source.zip`。检查源码压缩包内容、清单和校验值。不要上传工作目录、用户配置、签名证书、恢复记录、日志或测试素材。先用 `python -B scripts/fetch-component-sources.py --verify-only` 复核第三方归档，再用 `python -B scripts/pack-dependencies.py --output releases/EasyFormat-1.7.1-dependencies.zip` 生成离线依赖源码包。
-4. 公开发行使用三段版本标签，例如 v1.7.1。更新检查只识别 GitHub Releases 上的稳定版本，草稿和预发布版本不会提示。每个版本使用独立摘要和匹配的对应源码。
+3. 在仓库根目录运行 `python -B scripts/pack-source.py --check` 和 `python -B scripts/pack-source.py --output releases/EasyFormat-1.0.0-source.zip`。检查源码压缩包内容、清单和校验值。不要上传工作目录、用户配置、签名证书、恢复记录、日志或测试素材。先用 `python -B scripts/fetch-component-sources.py --verify-only` 复核第三方归档，再用 `python -B scripts/pack-dependencies.py --output releases/EasyFormat-1.0.0-dependencies.zip` 生成离线依赖源码包。
+4. 首次公开发行使用标签 `v1.0.0`。更新检查只识别 GitHub Releases 上的稳定版本，草稿和预发布版本不会提示。每个版本使用独立摘要和匹配的对应源码。

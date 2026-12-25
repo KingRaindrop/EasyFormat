@@ -1,4 +1,4 @@
-# Versions used by the Windows x64 1.7.1 build on CPython 3.13.11
+# Versions used by the Windows x64 1.0.0 build on CPython 3.13.11
 -r requirements-desktop.txt
 PySide6-Essentials==6.11.1
 shiboken6==6.11.1

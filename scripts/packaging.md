@@ -1,6 +1,6 @@
 # Windows 原生桌面发行包
 
-公开候选优先选用[外部工具版](../docs/windows-release-171.md)，在同一版本页提供[许可清单](../THIRD_PARTY.md)与对应源码。以下示范含工具的内部测试版。请使用独立构建目录。确切版本见 requirements-release.txt。
+首发 v1.0.0 使用[外部工具版](../docs/windows-release-171.md)，在同一版本页提供[许可清单](../THIRD_PARTY.md)与对应源码。以下示范含工具的内部测试版。请使用独立构建目录。确切版本见 requirements-release.txt。
 
 ## 便携版
 
@@ -36,7 +36,7 @@ python -B scripts/pack-native.py "$build/EasyFormat" "$build/EasyFormat-Windows-
 使用 [Inno Setup 7](https://jrsoftware.org/inno-setup/downloads)，本次使用 7.1.1 x64。保留 Default.isl 和 ChineseSimplified.isl，安装向导默认跟随 Windows 显示语言。需要 Windows 上的 PySide6、微软雅黑字体和已经构建好的完整原生版。编译脚本会用 Qt 从项目图标与矢量图形生成向导素材。
 
 ```powershell
-./scripts/build-installer.ps1 -Payload "$build/EasyFormat" -Version 1.7.1 -Destination "$build/install"
+./scripts/build-installer.ps1 -Payload "$build/EasyFormat" -Version 1.0.0 -Destination "$build/install"
 ```
 
 脚本从 PATH 和常见安装目录查找 ISCC.exe，也可传入 `-Compiler`。输出文件为 `EasyFormat-Setup.exe`，不会覆盖已有成品。默认使用 `releases/native/EasyFormat` 下的程序、语言和引擎文件，跳过便携版使用说明，不修改 7z 包。发布版采用 LZMA2 固实压缩。可选签名参数、外部工具模式及两个独立版本应用间的实际升级测试见[发布验收](../docs/windows-release-171.md)。

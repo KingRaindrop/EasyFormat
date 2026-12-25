@@ -59,7 +59,7 @@ class UpdateTests(unittest.TestCase):
     def test_numeric_stable_releases_only(self):
         self.assertEqual(updates.parse_release(self.payload("v1.10.0")), "1.10.0")
         self.assertEqual(updates.parse_release(self.payload(updates.VERSION)), "")
-        self.assertEqual(updates.parse_release(self.payload("1.0.0")), "")
+        self.assertEqual(updates.parse_release(self.payload("0.9.9")), "")
         for raw in (self.payload("https://example.test/1.2.3"), self.payload("v1.8.0-rc1"),
                     self.payload("1.8.0", prerelease=True), self.payload("1.9.0", draft=True),
                     b"null", b"x" * (updates._MAX+1), b"invalid", self.payload(None)):

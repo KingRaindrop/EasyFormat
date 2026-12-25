@@ -1,4 +1,4 @@
-# EasyFormat 1.7.1 硬件验证记录
+# EasyFormat 硬件验证记录（开发版 1.7.1）
 
 本机验证通过 NVIDIA 全流程转码与受限 CPU 转码。**Intel QSV、AMD AMF 和低配置真机的转码兼容性仍待验证。** [脱敏运行记录](hardware-171.json) · [复测脚本](../tests/hardware_matrix.py)
 

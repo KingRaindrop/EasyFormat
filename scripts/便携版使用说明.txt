@@ -1,4 +1,4 @@
-EasyFormat 1.7.1 · Windows 原生便携版 / Windows portable edition
+EasyFormat 1.0.0 · Windows 原生便携版 / Windows portable edition
 
 Extract the entire 7z archive and launch EasyFormat.exe. Keep the _internal and engines folders next to the executable. Close older versions first.
 The interface follows your Windows display language by default. Open Settings → General and engines → Interface language to choose English, 简体中文 or Follow system. Changes apply immediately.
@@ -7,11 +7,11 @@ The interface follows your Windows display language by default. Open Settings �
 请用支持 7z 的解压工具（如 7-Zip）解压整个文件夹，双击 EasyFormat.exe。请保留 _internal 和随包提供的 engines 文件夹，不要单独移动 EXE。
 请先关闭正在运行的旧版 EasyFormat 窗口，再启动新版。便携包自带 Qt 界面和 Python 运行库，转换任务在本机执行。
 
-1.7.1 持续编码的长任务不再因未完成整片而超时。覆盖前检查音视频首尾，无法确认时保留原件。查看「设置 → 关于」了解更新及许可。自动检查默认关闭，启用后每天最多自动向 GitHub 查询一次。反馈时请移除私人信息。
-Version 1.7.1 keeps long conversions alive while progress continues. When replacement cannot be verified, it keeps your original. See Settings → About for release notes and licenses. Daily checks of GitHub are opt-in. Remove sensitive information from reports.
+1.0.0 持续编码的长任务不再因未完成整片而超时。覆盖前检查音视频首尾，无法确认时保留原件。查看「设置 → 关于」了解更新及许可。自动检查默认关闭，启用后每天最多自动向 GitHub 查询一次。反馈时请移除私人信息。
+Version 1.0.0 keeps long conversions alive while progress continues. When replacement cannot be verified, it keeps your original. See Settings → About for release notes and licenses. Daily checks of GitHub are opt-in. Remove sensitive information from reports.
  
-1.7.0 智能分配会参考实际编码速度调整后续分段。符合条件的本地 MP4 断点通过完整性检查后，可在原暂存文件中继续写入。旧版断点、共享文件及其他不适用的任务仍可能需要额外的磁盘空间。
-Version 1.7.0 uses measured encoding speed to adjust upcoming segments. Verified local MP4 checkpoints can resume in place. Allow extra disk space for older checkpoints, shared files and other conversions.
+智能分配会参考实际编码速度调整后续分段。符合条件的本地 MP4 断点通过完整性检查后，可在原暂存文件中继续写入。旧版断点、共享文件及其他不适用的任务仍可能需要额外的磁盘空间。
+EasyFormat uses measured encoding speed to adjust upcoming segments. Verified local MP4 checkpoints can resume in place. Allow extra disk space for older checkpoints, shared files and other conversions.
 
 如包内含 FFmpeg，程序会自动检测 engines\ffmpeg\bin；不含时请在设置中选择包含 ffmpeg.exe 和 ffprobe.exe 的目录。
 图片与基础文档引擎包含在应用中；部分 Office 格式需要另装 LibreOffice，或放在 engines\libreoffice 中。

@@ -1,4 +1,4 @@
-# EasyFormat 1.7.1 第三方源码归档
+# EasyFormat 1.0.0 第三方源码归档
 
 在项目根目录使用 Python 3.11 或更新版本运行。第一条命令通过 HTTPS 获取缺少的文件，第二条命令离线复核压缩包和清单。
 
@@ -7,7 +7,7 @@ python -B scripts/fetch-component-sources.py
 python -B scripts/fetch-component-sources.py --verify-only
 ```
 
-本次保存于 `releases/third-party-sources-171/` 的 19 个原始压缩包覆盖 20 个组件，合计 344,047,088 字节，全部通过上游 SHA-256 和文件大小核验。目录中的 `manifest.json` 按文件记录组件、版本、公开下载地址、校验值出处、字节数、实际 SHA-256 和核验状态。脚本保留压缩包原貌，不解压、不执行、不上传。公开候选版不含 FFmpeg，静态引擎源码及构建脚本尚未核齐。构建时用于压缩便携包的 py7zr 不在本清单范围内。
+本次保存于 `releases/third-party-sources-1.0.0/` 的 19 个原始压缩包覆盖 20 个组件，合计 344,047,088 字节，全部通过上游 SHA-256 和文件大小核验。目录中的 `manifest.json` 按文件记录组件、版本、公开下载地址、校验值出处、字节数、实际 SHA-256 和核验状态。脚本保留压缩包原貌，不解压、不执行、不上传。公开安装包不含 FFmpeg，静态引擎源码及构建脚本尚未核齐。构建时用于压缩便携包的 py7zr 不在本清单范围内。
 
 | 组件 | 版本 | 原始压缩包 | SHA-256 出处 |
 |---|---|---|---|

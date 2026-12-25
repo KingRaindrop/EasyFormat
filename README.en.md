@@ -55,7 +55,7 @@ Queue up to **1,000 local files** and right-click a file to prioritize it. If th
 
 ## Privacy and documentation
 
-Conversions run locally. Automatic update checks are off by default. When enabled, they only request stable release information from GitHub. Remove file paths, account details, credentials and private media before reporting an issue.
+Conversions run locally. To check for updates manually, go to **Settings → About**. Update checks never send files, paths or diagnostic logs. Remove file paths, account details, credentials and private media before reporting an issue.
 
 - **Using EasyFormat** · [Changelog](CHANGELOG.md) · [User guide in Chinese](docs/guide.md) · [Format guide in Chinese](docs/format-guide.md)
 - **Development** · [Python examples](examples/preview.py) · [Command line](docs/guide.md#命令行) · [Windows builds](docs/windows-release-171.md) · [Test results](docs/release-171.md)

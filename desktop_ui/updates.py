@@ -1,15 +1,14 @@
-"""Release information and opt-in anonymous checks of one GitHub endpoint."""
+"""Local release notes and manual checks for stable GitHub releases."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 import re
-import time
 
 from PySide6.QtCore import QObject, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
-from PySide6.QtWidgets import QCheckBox, QPlainTextEdit, QWidget
+from PySide6.QtWidgets import QPlainTextEdit, QWidget
 
 from .i18n import language, tr
 from .widgets import button, hbox, label, vbox
@@ -23,8 +22,6 @@ if not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", _REPO):
 _HOME = "https://github.com/" + _REPO
 _API = "https://api.github.com/repos/" + _REPO + "/releases/latest"
 _MAX = 256 * 1024
-_ENABLED = "updates/automatic"
-_LAST = "updates/lastAttempt"
 
 
 def _version(text):
@@ -46,16 +43,6 @@ def parse_release(payload: bytes) -> str:
     return ".".join(map(str, version)) if version > _version(VERSION) else ""
 
 
-def due(settings, now):
-    if settings.value(_ENABLED, False, type=bool) is not True:
-        return False
-    try:
-        last = int(settings.value(_LAST, 0))
-    except (TypeError, ValueError, OverflowError):
-        last = 0
-    return last <= 0 or last > now or now - last >= 86400
-
-
 def notes():
     try:
         text = (_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
@@ -75,33 +62,15 @@ def notes():
 
 class ReleaseCheck(QObject):
     changed = Signal()
-    available = Signal(str)
 
-    def __init__(self, settings, parent=None):
+    def __init__(self, parent=None):
         super().__init__(parent)
-        self.settings = settings
         self.state = "idle"
         self.latest = ""
         self.network = None
         self.reply = None
-        self.periodic = QTimer(self, interval=3600000)
-        self.periodic.timeout.connect(self.automatic)
-        self.periodic.start()
-        QTimer.singleShot(12000, self, self.automatic)
 
-    def enable(self, enabled):
-        self.settings.setValue(_ENABLED, enabled)
-        self.settings.sync()
-        if enabled:
-            self.automatic()
-        elif self.reply is not None and self._background:
-            self.reply.abort()
-
-    def automatic(self):
-        if due(self.settings, int(time.time())):
-            self.check(background=True)
-
-    def check(self, *, background=False):
+    def check(self):
         if self.reply is not None:
             return
         if self.network is None:
@@ -115,8 +84,6 @@ class ReleaseCheck(QObject):
                      QNetworkRequest.Attribute.CookieSaveControlAttribute):
             req.setAttribute(attr, QNetworkRequest.LoadControl.Manual)
         req.setTransferTimeout(12000)
-        self.settings.setValue(_LAST, int(time.time()))
-        self._background = background
         self.state = "checking"
         self.changed.emit()
         self.reply = self.network.get(req)
@@ -138,9 +105,6 @@ class ReleaseCheck(QObject):
             self.state = "missing"
         elif status in (403, 429):
             self.state = "limit"
-        elif reply.error() == QNetworkReply.NetworkError.OperationCanceledError and self._background and not (
-                self.settings.value(_ENABLED, False, type=bool)):
-            self.state = "idle"
         elif status == 200 and reply.error() == QNetworkReply.NetworkError.NoError:
             try:
                 self.latest = parse_release(bytes(reply.read(_MAX + 1)))
@@ -149,12 +113,10 @@ class ReleaseCheck(QObject):
             else:
                 self.state = "new" if self.latest else "current"
         self.changed.emit()
-        if self._background and self.state == "new":
-            self.available.emit(tr("发现 EasyFormat {version}。请到设置中的「关于」查看。", version=self.latest))
 
     def message(self):
         return {
-            "idle": tr("可随时手动检查稳定版。"),
+            "idle": tr("点击「检查更新」时才会向 GitHub 查询版本，不发送文件、路径或诊断记录。"),
             "checking": tr("正在向 GitHub 查询最新稳定版…"),
             "new": tr("发现新版本 {version}，可在发布页查看和下载。", version=self.latest),
             "current": tr("已是最新稳定版。"),
@@ -172,19 +134,13 @@ class AboutPage(QWidget):
         header = hbox()
         header.addWidget(label("EasyFormat  " + VERSION, "sectionTitle"))
         header.addStretch()
-        self.check = button(tr("检查更新"), "primary", "checkUpdates", lambda: checker.check())
+        self.check = button(tr("检查更新"), "primary", "checkUpdates", checker.check)
         header.addWidget(self.check)
         header.addWidget(button(tr("发布页"), "secondary", "releasePage", lambda: self.open("/releases")))
         layout.addLayout(header)
         self.status = label("", "muted", True)
         self.status.setObjectName("updateStatus")
         layout.addWidget(self.status)
-        self.auto = QCheckBox(tr("每天自动检查稳定版"))
-        self.auto.setObjectName("automaticUpdates")
-        self.auto.setChecked(checker.settings.value(_ENABLED, False, type=bool))
-        self.auto.toggled.connect(checker.enable)
-        layout.addWidget(self.auto)
-        layout.addWidget(label(tr("只向 GitHub 查询版本，不发送文件、路径或诊断记录。更新由你手动安装。"), "muted", True))
         layout.addWidget(label(tr("更新日志"), "sectionTitle"))
         log = QPlainTextEdit()
         log.setObjectName("releaseNotes")

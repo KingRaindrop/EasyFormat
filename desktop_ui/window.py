@@ -218,8 +218,7 @@ class WorkbenchWindow(QMainWindow):
                                               settings=settings if settings is not None else recovery_settings(), parent=self)
         self.controller.resources = load_resources(self.settings)
         from .updates import ReleaseCheck
-        self.updates = ReleaseCheck(self.settings, self)
-        self.updates.available.connect(lambda text: self.show_notice("info", text))
+        self.updates = ReleaseCheck(self)
         self._tools_dialog = None
         self._toast_timer = QTimer(self, singleShot=True)
         self._toast_timer.timeout.connect(lambda: self.toast.hide())

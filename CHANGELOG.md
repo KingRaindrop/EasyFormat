@@ -1,5 +1,15 @@
 # EasyFormat
 
+## 未发布 / Unreleased
+
+### 简体中文
+
+- 移除每日自动检查更新及其开关。即使旧版已开启该选项，现在也只会在点击「设置 → 关于 → 检查更新」时查询新版本。
+
+### English
+
+- Removed daily update checks and their setting. Even if you previously enabled them, EasyFormat now checks only when you select Settings → About → Check for updates.
+
 ## 1.0.0
 
 ### 简体中文

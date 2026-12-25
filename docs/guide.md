@@ -16,7 +16,9 @@ EasyFormat 自有代码按 **AGPL-3.0-only** 开源。请保留许可和版权�
 
 **v1.0.0 已发布**　长视频编码只要仍有进展就会继续运行。转换完成后，程序会核对时长与帧数，覆盖前抽查首尾，存疑时保留原件。自动调度遵守进程可用的逻辑核心。查看[本版验证范围和未完成项目](release-171.md)、[硬件测试](hardware-171.md)和[受限内存测试](fixed-thread-171.md)。
 
-**更新与反馈**　打开「设置 → 关于」查看日志、许可、项目源码或反馈问题。手动检查或开启每天自动检查。联网检查默认关闭，仅查询 GitHub Releases 上的稳定版本，不收集转换内容和诊断数据，不自动下载安装。
+**更新与反馈**　打开「设置 → 关于」查看更新日志、许可和项目源码，或反馈问题。点击「检查更新」可查询 GitHub 上的最新稳定版。检查时不会发送文件、路径或诊断记录。若有新版本，可前往发布页自行下载安装。
+
+> 当前源码已移除每日自动检查。仍在使用 v1.0.0 的用户如曾开启此功能，可在「设置 → 关于」取消勾选「每天自动检查稳定版」。
 
 ## 章节导航
 
@@ -50,7 +52,7 @@ EasyFormat 自有代码按 **AGPL-3.0-only** 开源。请保留许可和版权�
 
 **界面语言**　首次启动跟随 Windows 显示语言。中文系统使用简体中文，英文和其他暂未支持的系统语言使用英文。点击右上角设置图标，进入「常规与引擎 → 界面语言」，可选「跟随系统」「简体中文」或「English」。切换立即生效，保留当前队列、转换参数和运行中的任务。安装版与便携版共用当前用户的偏好。
 
-**English**　EasyFormat follows your Windows display language by default. Select **Settings → General and engines → Interface language** to switch between **Follow system**, **简体中文** and **English**. Changes take effect immediately. Choose an accent under **Settings → Appearance**. Review recent application errors in **Settings → General and engines → Diagnostic logs**. See **Settings → About** for updates and license notices.
+**English**　EasyFormat follows your Windows display language by default. Select **Settings → General and engines → Interface language** to switch between **Follow system**, **简体中文** and **English**. Changes take effect immediately. Choose an accent under **Settings → Appearance**. Review recent application errors in **Settings → General and engines → Diagnostic logs**. Open **Settings → About** to view license notices or select **Check for updates** to query GitHub manually.
 
 切换界面语言不修改文件名、源文件元数据或实际输出位置，默认子目录仍为「已转换」。安装向导按系统语言显示。若要更新已启用的资源管理器菜单文字，请在切换语言后关闭再开启该选项。[扩展翻译和验证方法](<localization.md>)
 

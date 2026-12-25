@@ -1,8 +1,7 @@
 {
   "关于": "About",
   "本地更新日志暂不可用，请查看发布页。": "Local release notes are unavailable. See Releases.",
-  "发现 EasyFormat {version}。请到设置中的「关于」查看。": "EasyFormat {version} is available. See Settings → About.",
-  "可随时手动检查稳定版。": "You can check for stable releases at any time.",
+  "点击「检查更新」时才会向 GitHub 查询版本，不发送文件、路径或诊断记录。": "EasyFormat contacts GitHub for version information only when you click Check for updates. Files, paths and diagnostics stay local.",
   "正在向 GitHub 查询最新稳定版…": "Checking GitHub for a stable release…",
   "发现新版本 {version}，可在发布页查看和下载。": "Version {version} is available. Open Releases to review and download it.",
   "已是最新稳定版。": "You’re up to date.",
@@ -11,8 +10,6 @@
   "暂时无法检查更新，请检查网络或稍后再试。": "Couldn’t check for updates. Check the connection or try again later.",
   "检查更新": "Check for updates",
   "发布页": "Releases",
-  "每天自动检查稳定版": "Check automatically for stable releases daily",
-  "只向 GitHub 查询版本，不发送文件、路径或诊断记录。更新由你手动安装。": "Only release metadata is requested from GitHub. Files, paths and diagnostics stay local. Install updates manually.",
   "更新日志": "What’s new",
   "开源许可为 AGPL-3.0-only。界面使用 Qt 和 PySide6。第三方组件各自保留原许可。": "EasyFormat is licensed under AGPL-3.0-only and uses Qt and PySide6. Third-party components retain their own licenses.",
   "项目源码": "Source",

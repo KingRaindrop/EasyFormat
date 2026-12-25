@@ -97,6 +97,11 @@ class SourcePackageTests(unittest.TestCase):
             "Authorization:" + " Bearer " + private,
             "-----BEGIN " + "OPENSSH PRIVATE KEY-----" + private,
             "Host" + "name=" + private,
+            json.dumps({"environment": {"cpu": private}}),
+            json.dumps({"machine": {"nvidia_driver": private}}),
+            json.dumps({"logical_cpus": 123}),
+            "Windows-10.0.12345 " + private,
+            "RTX 0000 " + private,
         )
         for entry in examples:
             with self.subTest(case=examples.index(entry)):

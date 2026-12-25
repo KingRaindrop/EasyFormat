@@ -147,6 +147,14 @@ LOCAL_METADATA = re.compile(
 )
 
 
+# Public benchmarks can describe a workload without identifying the host.
+BENCHMARK_HOST = re.compile(
+    r'(?i)"(?:cpu|gpu|nvidia_driver|logical_cpus|logical_cores|logical_processors|cpu_percent)"\s*:\s*(?:"[^"]+"|\d)'
+    r"|\b(?:RTX|GTX|RX)\s*\d{3,4}\b|\b(?:Intel\s+Core|AMD\s+Ryzen)\s+[\w-]+"
+    r"|\bWindows[- ](?:10|11)\.\d+\.\d{4,}|\b\d+\s+logical processors\b"
+)
+
+
 class ReleaseError(Exception):
     """Only use fixed messages, allowlisted source names and line numbers."""
 
@@ -164,6 +172,8 @@ def check_content(name: str, data: bytes) -> None:
         raise ReleaseError(f"{name}: binary data")
     for number, line in enumerate(text.splitlines(), 1):
         line = unicodedata.normalize("NFKC", unquote(line))
+        if (name.startswith("docs/") or name.startswith("README")) and BENCHMARK_HOST.search(line):
+            raise ReleaseError(f"{name}:{number}: possible benchmark host information")
         path = re.sub(r"(?i)https?://[^\s\x22'<>)]*", "", line)
         path = re.sub(r"(?i)\\(?:x|u00)(?:5c|2f)", "/", path).replace("\\", "/")
         # Match Python and JSON escapes without destroying a leading UNC pair.

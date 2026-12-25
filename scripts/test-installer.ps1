@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory)][string]$Setup,
     [string]$UpgradeSetup,
+    [switch]$SameVersionUpgrade,
     [string]$PreviousPayload,
     [switch]$CheckMigration,
     [string]$Python = 'python',
@@ -17,6 +18,9 @@ param(
 $ErrorActionPreference = 'Stop'
 if (!$IsWindows -or ![Environment]::Is64BitProcess) { throw 'Use Windows x64 PowerShell 7.' }
 if ($FileOnly -and $CheckExplorerMenu) { throw 'File-only builds must not register Explorer verbs.' }
+if ($SameVersionUpgrade -and (!$PreviousPayload -or !$UpgradeSetup)) {
+    throw 'A same-version upgrade requires both the previous payload and the replacement installer.'
+}
 if ($PreviousPayload -and !$UpgradeSetup) { throw 'Use -PreviousPayload with -UpgradeSetup.' }
 if ($ExternalToolsOnly -and $SwitchToolsOnUpgrade) { throw 'ExternalToolsOnly does not change installed engines.' }
 if ($CheckMigration -and (!$PreviousPayload -or $SkipBundledTools -or $SwitchToolsOnUpgrade)) {
@@ -340,6 +344,9 @@ if ($ExternalToolsOnly -and $initialTools) {
     # Verify the exact original files both before and after the upgrade.
     foreach ($name in $toolFiles) { $latest.Add($name, $manifest[$name]) }
 }
+if ($SameVersionUpgrade -and $manifest['EasyFormat.exe'] -eq $latest['EasyFormat.exe']) {
+    throw 'Expected different application binaries for the same-version upgrade.'
+}
 if ($CheckMigration -and $manifest['EasyFormat.exe'] -eq $latest['EasyFormat.exe']) {
     throw 'An upgrade migration test requires genuinely different EasyFormat executables.'
 }
@@ -388,7 +395,11 @@ try {
             $mediaHashes[$file.FullName] = (Get-FileHash -LiteralPath $file.FullName).Hash
         }
     }
-    if ($actual -lt $version -or ($UpgradeSetup -and $actual -eq $version)) { throw 'Upgrade version did not increase.' }
+    if ($SameVersionUpgrade) {
+        if ($actual -ne $version) { throw 'Repack changed the version.' }
+    } elseif ($actual -lt $version -or ($UpgradeSetup -and $actual -eq $version)) {
+        throw 'Upgrade version did not increase.'
+    }
     New-TestUninstallData
 } finally {
     $hasEntry = if ($FileOnly) { (Get-TestEntry).InstallLocation } else { Test-Path -LiteralPath $registration }

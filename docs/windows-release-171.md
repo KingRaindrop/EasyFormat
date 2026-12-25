@@ -88,6 +88,16 @@ $oldTest = "$qa/old/EasyFormat-Setup-Test.exe"
 ./scripts/test-installer.ps1 @publicOptions -Setup $oldTest -UpgradeSetup $publicTest -PreviousPayload $previous -CheckMigration -Language zhcn
 ```
 
+### 同版重打包验收
+
+使用原版和重打包版的两套外部工具版文件，分别构建独立 AppId 的测试安装器。以下命令复用上文的 `$publicTest` 和 `$publicOptions`。测试要求版本相同、主程序摘要不同，并在覆盖后按新文件清单验证每个文件。
+
+```powershell
+$original = Read-Host '原版外部工具版应用目录'
+./scripts/build-installer.ps1 -TestBuild -ExternalToolsOnly -Payload $original -Destination "$qa/original"
+./scripts/test-installer.ps1 @publicOptions -Setup "$qa/original/EasyFormat-Setup-Test.exe" -PreviousPayload $original -UpgradeSetup $publicTest -SameVersionUpgrade -Language zhcn
+```
+
 ## 独立 AppId 的实际文件迁移测试
 
 把核验过的 1.7.0 便携包解压到单独目录，选择其中包含 `EasyFormat.exe`、`_internal`、`engines` 的目录。以下命令沿用上面的 `$current` 和 `$version`，用两套真实文件编译独立测试安装器。测试使用专用注册表项和临时安装目录，不会运行正式安装器。测试包不进行发布签名。

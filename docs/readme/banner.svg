@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 188" width="1200" height="188" role="img" aria-labelledby="title">
+  <title id="title">EasyFormat</title>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.15" fill="#98a6b4" opacity=".2"/>
+    </pattern>
+    <linearGradient id="base" x2="1" y2=".25">
+      <stop stop-color="#252d34"/><stop offset=".52" stop-color="#1c2025"/><stop offset="1" stop-color="#292c35"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#1c2025" stop-opacity="0"/><stop offset=".3" stop-color="#1c2025"/>
+      <stop offset=".7" stop-color="#1c2025"/><stop offset="1" stop-color="#1c2025" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="188" rx="24" fill="url(#base)"/>
+  <rect width="1200" height="188" rx="24" fill="url(#grid)"/>
+  <rect x="145" width="910" height="188" fill="url(#shade)"/>
+  <g fill="none" stroke-linecap="round" stroke-width="2.5">
+    <path stroke="#637079" d="M0 59h171c49 0 38 35 88 35h36M0 129h171c49 0 38-35 88-35M1200 59h-171c-49 0-38 35-88 35h-36m295 35h-171c-49 0-38-35-88-35"/>
+    <path stroke="#f5ca49" stroke-width="3.5" stroke-linejoin="round" d="M276 94h21l-7-7m7 7-7 7m634-7h-21l7-7m-7 7 7 7"/>
+  </g>
+  <g stroke="#22292e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(87 59) rotate(-9)">
+      <rect x="-36" y="-36" width="72" height="72" rx="20" fill="#8dd7c2"/>
+      <rect x="-20" y="-15" width="40" height="30" rx="6" fill="none"/>
+      <path d="M-4-6 6 0-4 6Z" fill="#22292e"/>
+    </g>
+    <g transform="translate(155 126) rotate(8)">
+      <rect x="-36" y="-36" width="72" height="72" rx="20" fill="#ffb68f"/>
+      <path d="M-18-3v6m9-15v24M0-19v38M9-9V9m9-13v8" fill="none" stroke-width="4.5"/>
+    </g>
+    <g transform="translate(1045 62) rotate(-8)">
+      <rect x="-36" y="-36" width="72" height="72" rx="20" fill="#b4bafd"/>
+      <rect x="-18" y="-16" width="36" height="32" rx="6" fill="none"/>
+      <path d="m-17 8 10-9 7 6 6-5 11 10" fill="none"/>
+      <circle cx="8" cy="-7" r="2" fill="#22292e"/>
+    </g>
+    <g transform="translate(1113 129) rotate(9)">
+      <rect x="-36" y="-36" width="72" height="72" rx="20" fill="#93d4f4"/>
+      <path d="M-14-15q0-4 4-4H4L14-9v24q0 4-4 4h-20q-4 0-4-4zM4-19v10h10M-6 0H6M-6 9H3" fill="none"/>
+    </g>
+  </g>
+  <g transform="translate(338 41) scale(1.65625)">
+    <rect width="64" height="64" rx="19" fill="#f5ca49"/>
+    <path fill="#202426" d="M20 8H37V16C37 20 40 23 44 23H52V48A8 8 0 0 1 44 56H20A8 8 0 0 1 12 48V16A8 8 0 0 1 20 8ZM41 9Q42.4 9 44 10.6L49.4 16Q51 17.6 51 19H44A3 3 0 0 1 41 16Z"/>
+    <path fill="none" stroke="#f5ca49" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M21 30H39L33 24M43 41H25L31 47"/>
+  </g>
+  <text x="667" y="117" text-anchor="middle" textLength="392" lengthAdjust="spacingAndGlyphs" fill="#fafbfc" font-family="Segoe UI, Arial, sans-serif" font-size="69" font-weight="700" letter-spacing="-2.6">EasyFormat</text>
+</svg>

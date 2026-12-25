@@ -29,7 +29,7 @@ class SourcePackageTests(unittest.TestCase):
         for name in package.SOURCES:
             dest = self.root / name
             dest.parent.mkdir(parents=True, exist_ok=True)
-            if name in package.ICONS:
+            if name in package.REVIEWED_IMAGES:
                 dest.write_bytes((ROOT / name).read_bytes())
             elif name == "desktop_ui/release.json":
                 dest.write_text(json.dumps({"version": "1.0.0"}), encoding="utf8")
@@ -48,7 +48,8 @@ class SourcePackageTests(unittest.TestCase):
             for file in (ROOT / folder).rglob("*"):
                 if file.suffix in types and "__pycache__" not in file.parts and file.is_file():
                     self.assertIn(file.relative_to(ROOT).as_posix(), entries)
-        self.assertTrue({"LICENSE", "THIRD_PARTY.md", "requirements-release.txt", "requirements-desktop.txt",
+        self.assertTrue({"README.md", "README.en.md", "docs/guide.md", "docs/readme/banner.svg",
+                         "LICENSE", "THIRD_PARTY.md", "requirements-release.txt", "requirements-desktop.txt",
                          "CHANGELOG.md", "desktop_app.py", "scripts/pack-source.py", "tests/test_source_package.py",
                          ".github/ISSUE_TEMPLATE/bug_report.yml", ".gitignore"} <= entries)
 
@@ -56,7 +57,8 @@ class SourcePackageTests(unittest.TestCase):
         for name in (".env", ".git/config", "keys/private.pem", "logs/run.log", "previews/UI.png",
                      "docs/notes.md", "docs/sharing.json", "scripts/scratch.py", "format_core/private.env",
                      "releases/other.zip", "desktop_ui/assets/photo.png", "tests/__pycache__/debug.pyc",
-                     "personal.mov", "other.ini", "tests/temp/notes.py", ".github/workflows/publish.yml"):
+                     "docs/readme/unreviewed.png", "personal.mov", "other.ini", "tests/temp/notes.py",
+                     ".github/workflows/publish.yml"):
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b"not for distribution")
@@ -122,6 +124,7 @@ class SourcePackageTests(unittest.TestCase):
 
     def test_missing_invalid_or_unreviewed_files_fail_before_writing(self):
         for name, data in (("scripts/build-icon.py", None), ("desktop_ui/assets/easyformat.png", b"new icon"),
+                           ("docs/readme/zh-queue.png", b"changed screenshot"),
                            ("README.md", b"x\0y"), ("docs/format-guide.md", b"\xff"),
                            ("desktop_ui/release.json", b'{"version":"../bad"}')):
             path = self.root / name

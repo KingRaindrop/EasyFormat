@@ -24,7 +24,7 @@ ROOT = Path(__file__).absolute().parents[1]
 # and build trees must stay out even when they have a familiar extension.
 LAYOUT = {
     ".": """
-        .gitignore CHANGELOG.md LICENSE README.md THIRD_PARTY.md desktop_app.py
+        .gitignore CHANGELOG.md LICENSE README.md README.en.md THIRD_PARTY.md desktop_app.py
         requirements-desktop.txt requirements-release.txt
     """,
     "desktop_ui": """
@@ -70,11 +70,16 @@ LAYOUT = {
     "examples": "preview.py",
     "docs": """
         component-sources-171.md desktop-performance.md fixed-thread-171.md format-catalog.csv
-        format-guide.md hardware-171.json hardware-171.md localization.md performance-140.json
+        format-guide.md guide.md hardware-171.json hardware-171.md localization.md performance-140.json
         queue-benchmark.json release-171.md video-performance-150.json video-performance-160.json
         video-performance-170.json windows-release-171.md
     """,
     "docs/catalog-src": "image.psv media.psv other.psv",
+    "docs/readme": """
+        banner.svg
+        en-budget.png en-limits.png en-palette.png en-queue-night.png en-queue.png
+        zh-budget.png zh-limits.png zh-palette.png zh-queue-night.png zh-queue.png
+    """,
     "scripts": """
         EasyFormat.spec build-icon.py build-installer.ps1 build-native.ps1 check-native-icon.py
         check-native-state.ps1 collect-licenses.py fetch-component-sources.py pack-native.py
@@ -87,11 +92,21 @@ LAYOUT = {
 }
 SOURCES = tuple(sorted((PurePosixPath(folder) / name).as_posix()
                        for folder, names in LAYOUT.items() for name in names.split()))
-# Only these exact reviewed binary icons can enter the archive. Reject even
-# metadata changes until they have been reviewed.
-ICONS = {
+# Only reviewed icons and screenshots may enter the archive. Even a metadata
+# change requires another review of the file and its visible contents.
+REVIEWED_IMAGES = {
     "desktop_ui/assets/easyformat.ico": "a30a2d5ba21524915b2974c7aa20a159c7d33051da70b2b13e39a8d31d56312d",
     "desktop_ui/assets/easyformat.png": "fd5294064e0a6e6b322325921fe4d9d40cb2149b33969cbe67798ed6c2bdeb89",
+    "docs/readme/en-budget.png": "57717bab4321dfd0c096fc7b6e8d171a0d8d8a31cd2e3175a6317ec97fed614b",
+    "docs/readme/en-limits.png": "6795c4bb4cf20f8bd71f6de6a5fc79af6cbaa03e85edd6005c766508de9aac6e",
+    "docs/readme/en-palette.png": "c5069b895babfee0eff717bae1e3c5b5096b3930686602424c2091eca0d0b604",
+    "docs/readme/en-queue-night.png": "ef40bc59d244751a455e24895c5cb024760aad2385e3a36d1f71b2f1498c3eb9",
+    "docs/readme/en-queue.png": "90e823f8a89006f9bc33f643f47c17e01e7442485e3607b5c94401c5d6e05135",
+    "docs/readme/zh-budget.png": "19a1b5d41e22121b877848c5b7140b0477a636dce257bf8e9b16c3f54d659241",
+    "docs/readme/zh-limits.png": "0563bd13669851f43352f5d2b1ec83c5c4348f8872ddb581af2fdbbb2b2cb5b7",
+    "docs/readme/zh-palette.png": "fee8283177be975c181b3ce1b9b8025ee60f6529b5cdb307fce8ed2587acfe1f",
+    "docs/readme/zh-queue-night.png": "2334d37cb53bb2be09ac30a3eff5c3393026ab113d9b93c09ed92c086d0e9046",
+    "docs/readme/zh-queue.png": "0a1c1e845501db339180fbe3ca9153964c53592d70666e048cdfd37ceb2dca33",
 }
 MAX_FILE = 2 * 1024**2
 
@@ -137,9 +152,9 @@ class ReleaseError(Exception):
 
 
 def check_content(name: str, data: bytes) -> None:
-    if name in ICONS:
-        if hashlib.sha256(data).hexdigest() != ICONS[name]:
-            raise ReleaseError(f"{name}: unreviewed icon")
+    if name in REVIEWED_IMAGES:
+        if hashlib.sha256(data).hexdigest() != REVIEWED_IMAGES[name]:
+            raise ReleaseError(f"{name}: unreviewed image")
         return
     try:
         text = data.decode("utf-8-sig")
